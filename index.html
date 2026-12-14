@@ -110,6 +110,8 @@ table.t td,table.t th{border-bottom:1px solid var(--line);padding:7px 5px;text-a
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:12px 18px;border-radius:12px;max-width:92vw;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+.firmante{display:flex;flex-direction:column;gap:2px;background:var(--bg2,#f6f6f7);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}
+.firmante span,.firmante small{font-size:13px;color:var(--mut)}
 .busy{position:fixed;inset:0;background:rgba(255,255,255,.75);display:none;align-items:center;justify-content:center;z-index:20;font-weight:700;font-size:17px;color:#ae1115}
 .busy.on{display:flex}
 </style>
@@ -121,6 +123,10 @@ table.t td,table.t th{border-bottom:1px solid var(--line);padding:7px 5px;text-a
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* qrcode-generator 1.4.4 · (c) Kazuhiko Arase · licencia MIT · https://github.com/kazuhikoarase/qrcode-generator */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
 <script>
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
@@ -158,9 +164,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fdate=s=>{s=String(s||'');if(!s)return '';const [y,m,d]=s.slice(0,10).split('-');return d+'/'+m+'/'+y+(s.length>10?' '+s.slice(11,16):'')};
 const safeImg=s=>typeof s==='string'&&s.startsWith('data:image/')?s:'';
 const NOM={PREUSO:'Pre uso',PAUTA:'Pauta 500 h'};
+const rutLimpio=r=>String(r||'').replace(/[^0-9kK]/g,'').toUpperCase();
+function rutOk(r){const c=rutLimpio(r);if(c.length<8||c.length>9)return false;const b=c.slice(0,-1),dv=c.slice(-1);let s=0,k=2;for(let i=b.length-1;i>=0;i--){s+=+b[i]*k;k=k===7?2:k+1}const d=11-s%11;return dv===(d===11?'0':d===10?'K':String(d))}
+function rutFmt(r){const c=rutLimpio(r);if(c.length<2)return c;const b=c.slice(0,-1).replace(/\B(?=(\d{3})+(?!\d))/g,'.');return b+'-'+c.slice(-1)}
+function nuevoId(){const a=new Uint8Array(5);crypto.getRandomValues(a);return 'R'+Date.now().toString(36).toUpperCase()+[...a].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')}
+const URL_VAL=location.origin+location.pathname;
 const CARP={PREUSO:'RF31-CCP2-R6 Check list operacional',PAUTA:'RF31-CCP2-R3 Inspección de componentes'};
 
-let S=null,TOKEN=null,view='panel',ctx={};const FIRMAS={};
+let S=null,TOKEN=null,view='panel',ctx={};const VAL_ID=new URLSearchParams(location.search).get('v');let VAL=null;const FIRMAS={};
 async function conFirmas(regs){
  const faltan=regs.filter(r=>!FIRMAS[r.id]).map(r=>r.id);
  if(faltan.length){const j=await api('detalle',{ids:faltan},'Cargando…');Object.assign(FIRMAS,j.data||{})}
@@ -207,9 +218,22 @@ function render(){
  const porFirmar=S?S.reg.filter(r=>!r.firma).length:0;
  document.getElementById('tabs').innerHTML=(u?TABS[u.r]||[]:[]).map(([k,t])=>`<button data-tab="${k}" class="${k===view?'on':''}">${t}${k==='revisar'&&porFirmar?'<b>'+porFirmar+'</b>':''}</button>`).join('');
  const v=document.getElementById('view');
+ if(VAL_ID){who.hidden=bell.hidden=true;document.getElementById('tabs').innerHTML='';v.innerHTML=valView();return}
  if(!u){v.innerHTML=login();return}
  v.innerHTML=({panel,preuso,mis,pauta,hallazgos,revisar,carpetas,usuarios,equipos,perfil}[view]||panel)();
  v.querySelectorAll('canvas.sig').forEach(initSig);
+}
+function valView(){
+ if(!VAL)return `<div class="card login"><p class="empty">Validando documento…</p></div>`;
+ if(VAL==='err')return `<div class="card login"><h2 class="sec">No se pudo validar</h2><p>Revisa tu conexión e intenta de nuevo.</p></div>`;
+ if(!VAL.data)return `<div class="card login"><div class="state st-bad">DOCUMENTO NO ENCONTRADO</div><p>El folio <b>${esc(VAL_ID)}</b> no existe en el sistema de puntos calientes RF31. Este documento no es válido.</p></div>`;
+ const d=VAL.data,f=(t,x)=>x?`<div class="firmante"><small>${t}</small><b>${esc(x.n)}</b><span>${x.rut?'RUT '+esc(x.rut):''}${x.cargo?' · '+esc(x.cargo):''}</span><span>${fdate(x.f)} · ${esc(x.metodo||'')}</span></div>`:`<div class="firmante"><small>${t}</small><span>Pendiente</span></div>`;
+ return `<div class="card login"><div class="state st-ok">DOCUMENTO VÁLIDO</div>
+ <p style="margin:12px 0 4px"><b>${NOM[d.tipo]||d.tipo} · ${esc(d.eq)}</b> ${esc(d.tipoEq)}</p>
+ <p style="margin:0;color:var(--mut)">Folio ${esc(d.id)} · ${fdate(d.f)} · Horómetro ${esc(d.horo)} h${d.ot?' · '+esc(d.ot):''}</p>
+ <p style="margin:6px 0">${d.x?`<span class="chip c-bad">${d.x} punto(s) en mal estado</span>`:'<span class="chip c-ok">Sin puntos en mal estado</span>'}</p>
+ ${f(d.tipo==='PREUSO'?'Realizado por (operador)':'Realizado por (mecánico)',d.op)}${f('Revisado por (supervisor)',d.sup)}
+ <p class="demo" style="margin-top:12px">Registro de la app Puntos calientes RF31 · Salfa Montajes CC-146. Los RUT se muestran en parte para proteger los datos de cada trabajador.</p></div>`;
 }
 function login(){
  return `<form class="card login" id="f-login"><h2 class="sec">Ingresar</h2>
@@ -251,19 +275,20 @@ function checklist(def,t,mode){
 }
 function selEq(go){return `<label class="f" for="sel-eq">Equipo</label><select id="sel-eq" data-reselect="${go}">${myEqs().map(e=>`<option value="${esc(e.id)}" ${e.id===ctx.eq?'selected':''}>${esc(e.id)} · ${esc(nomEq(e))}</option>`).join('')}</select>`}
 const sigBox=(id,label)=>{const u=me();return `<div class="sigw" data-sigw="${id}" data-mode="draw"><label class="f">${label}</label>
- <div class="seg" style="margin-bottom:8px"><button type="button" class="on" data-sm="draw">Dibujar</button><button type="button" data-sm="saved" ${u.firma?'':'disabled title="Sube tu firma en Mi firma"'}>Mi firma guardada</button><button type="button" data-sm="code">Con código</button></div>
+ <div class="firmante"><b>${esc(u.n)}</b><span>RUT ${esc(u.rut||'sin RUT')}${u.cargo?' · '+esc(u.cargo):''}${u.turno?' · '+esc(u.turno):''}</span></div>
+ <div class="seg" style="margin:8px 0"><button type="button" class="on" data-sm="draw">Dibujar</button><button type="button" data-sm="saved" ${u.firma?'':'disabled title="Sube tu firma en Mi firma"'}>Mi firma guardada</button><button type="button" data-sm="code">Solo código</button></div>
  <div data-pane="draw"><canvas class="sig" id="${id}"></canvas><div class="row" style="justify-content:space-between"><small class="demo" style="margin:4px 0">Firma con el dedo dentro del recuadro.</small><button type="button" class="lnk" data-clear="${id}">Borrar firma</button></div></div>
- <div data-pane="saved" hidden>${safeImg(u.firma)?`<img class="sigimg" src="${safeImg(u.firma)}" alt="Tu firma guardada">`:''}<label class="f" for="${id}-pin1">Tu código de firma</label><input type="password" inputmode="numeric" id="${id}-pin1" autocomplete="off" placeholder="Para confirmar que eres tú"></div>
- <div data-pane="code" hidden><label class="f" for="${id}-pin2">Tu código de firma</label><input type="password" inputmode="numeric" id="${id}-pin2" autocomplete="off"><small class="demo">Se genera un timbre con tu nombre, la fecha y la hora.</small></div></div>`};
-function sello(n){const c=document.createElement('canvas');c.width=360;c.height=110;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,360,110);g.strokeStyle='#ae1115';g.lineWidth=3;g.strokeRect(4,4,352,102);g.fillStyle='#ae1115';g.font='bold 17px Arial';g.fillText('FIRMADO CON CÓDIGO',16,30);g.fillStyle='#111';g.font='bold 20px Arial';g.fillText(n.slice(0,26),16,60);g.font='15px Arial';g.fillText(fdate(ahora())+' · App Puntos calientes',16,88);return c.toDataURL('image/jpeg',.85)}
-const metodos={draw:'Firma manuscrita',saved:'Firma guardada + código',code:'Firma con código'};
+ <div data-pane="saved" hidden>${safeImg(u.firma)?`<img class="sigimg" src="${safeImg(u.firma)}" alt="Tu firma guardada">`:''}<label class="f" for="${id}-pin1">Tu código de firma</label><input type="password" inputmode="numeric" id="${id}-pin1" autocomplete="off" placeholder="Para confirmar que eres tú"><small class="demo">En el PDF aparece tu firma con tu nombre, RUT, fecha y hora.</small></div>
+ <div data-pane="code" hidden><label class="f" for="${id}-pin2">Tu código de firma</label><input type="password" inputmode="numeric" id="${id}-pin2" autocomplete="off"><small class="demo">Firma electrónica: en el PDF quedan tu nombre, RUT, fecha y hora, y se valida con el código QR del documento.</small></div></div>`};
+const metodos={draw:'Firma manuscrita',saved:'Firma registrada',code:'Firma electrónica con código personal'};
 function getSig(id){
  const w=document.querySelector(`[data-sigw="${id}"]`),u=me(),m=w.dataset.mode;
+ if(!u.rut)return {err:'Tu usuario no tiene RUT. Pídele al jefe de maquinaria que lo complete.'};
  if(m==='draw'){const d=sigData(id);return d?{send:{modo:'draw',img:d},img:d,metodo:metodos.draw}:{err:'Falta tu firma.'}}
  const pin=w.querySelector(m==='saved'?`#${id}-pin1`:`#${id}-pin2`).value;
  if(!pin)return {err:'Escribe tu código de firma.'};
  if(m==='saved')return {send:{modo:'saved',pin},img:u.firma,metodo:metodos.saved};
- const img=sello(u.n);return {send:{modo:'code',pin,img},img,metodo:metodos.code};
+ return {send:{modo:'code',pin},img:'',metodo:metodos.code};
 }
 function preuso(){
  if(ctx.stop)return stopView();
@@ -306,16 +331,17 @@ function revisar(){
  return `<div class="card list"><h2 class="sec">Pendientes de revisión</h2><p class="demo">Abre cada registro, revisa los puntos, agrega una observación si corresponde y firma. Si algo no está bien, puedes detener el equipo desde la misma revisión.</p>${p.length?p.map(r=>liReg(r,true)).join(''):'<p class="empty">Todo revisado y firmado.</p>'}</div>
  <div class="card list"><h2 class="sec">Últimos firmados</h2>${f.length?f.map(r=>liReg(r)).join(''):'<p class="empty">Sin registros firmados.</p>'}</div>`;
 }
+function firmanteHtml(d,img){return `<div class="firmante"><b>${esc(d.n)}</b><span>${d.rut?'RUT '+esc(d.rut):''}${d.cargo?' · '+esc(d.cargo):''}${d.turno?' · '+esc(d.turno):''}</span><span>${fdate(d.f)}${d.metodo?' · '+esc(d.metodo):''}</span></div>${safeImg(img)?`<img class="sigimg" src="${safeImg(img)}" alt="Firma de ${esc(d.n)}">`:''}`}
 function detalle(r){
  const def=r.tipo==='PREUSO'?PRE:PAU,e=eqOf(r.eq)||{t:''};let rows='';
  if(r.items)grupos(def,e.t).forEach(([g,its])=>{rows+=`<tr><td colspan="2" style="color:var(--red);font-weight:700">${g}</td></tr>`;its.forEach(it=>{const v=r.items[it];rows+=`<tr><td>${esc(it)}</td><td class="${v==='ok'?'v-ok':v==='x'?'v-x':''}">${v==='ok'?(r.tipo==='PREUSO'?'✓ Bien':'OK'):v==='x'?(r.tipo==='PREUSO'?'✗ Mal':'NC'):v==='na'?'N/A':'—'}</td></tr>`})});
  const hs=S.hal.filter(h=>h.reg===r.id);
- return `<p><b>Equipo:</b> ${esc(r.eq)} · <b>Fecha:</b> ${fdate(r.f)} · <b>Horómetro:</b> ${r.horo} h${r.ot?' · <b>OT:</b> '+esc(r.ot):''}<br><b>Realizado por:</b> ${esc(r.u)}</p>
- ${safeImg(r.sig)?`<img class="sigimg" src="${safeImg(r.sig)}" alt="Firma de ${esc(r.u)}"><br><small class="demo">${esc(r.metodo||'')}</small>`:''}
+ return `<p><b>Equipo:</b> ${esc(r.eq)} · <b>Fecha:</b> ${fdate(r.f)} · <b>Horómetro:</b> ${r.horo} h${r.ot?' · <b>OT:</b> '+esc(r.ot):''}</p>
+ <h3 class="grp">Realizado por</h3>${firmanteHtml(r.op||{n:r.u,metodo:r.metodo,f:r.f},r.sig)}
  ${r.obs?`<p><b>Observaciones:</b> ${esc(r.obs)}</p>`:''}
  <table class="t"><tr><th>Punto</th><th>Estado</th></tr>${rows}</table>
  ${hs.length?`<h3 class="grp">Hallazgos generados</h3>${hs.map(h=>`<p style="margin:4px 0">• ${esc(h.punto)}: ${esc(h.tipo)}${h.obs?' – '+esc(h.obs):''} <span class="chip ${h.est==='CERRADO'?'c-ok':h.est==='CORREGIDO'?'c-warn':'c-bad'}">${esc(h.est)}</span></p>`).join('')}`:''}
- ${r.firma?`<h3 class="grp">Revisión del supervisor</h3><p><b>${esc(r.firma.n)}</b> · ${fdate(r.firma.f)}${r.firma.metodo?' · '+esc(r.firma.metodo):''}${r.firma.obs?'<br>'+esc(r.firma.obs):''}</p>${safeImg(r.firma.sig)?`<img class="sigimg" src="${safeImg(r.firma.sig)}" alt="Firma de ${esc(r.firma.n)}">`:''}`:''}
+ ${r.firma?`<h3 class="grp">Revisión del supervisor</h3>${firmanteHtml(r.firma,r.firma.sig)}${r.firma.obs?'<p><b>Observación:</b> '+esc(r.firma.obs)+'</p>':''}`:''}
  ${typeof r.pdf==='string'&&r.pdf.startsWith('https://')?`<p><a href="${esc(r.pdf)}" target="_blank" rel="noopener">Abrir PDF guardado en Drive</a></p>`:''}`;
 }
 async function verReg(id){let r=S.reg.find(x=>x.id===id);if(!r)return;try{[r]=await conFirmas([r])}catch(e){return}openDlg(`${NOM[r.tipo]} · ${r.eq}`,detalle(r)+`<p></p><button class="btn sec" data-pdf="${esc(r.id)}">Descargar PDF</button>`)}
@@ -341,18 +367,26 @@ function carpetas(){
 function usuarios(){
  const l=S.users.filter(x=>x.activo!==false);
  return `<div class="card"><h2 class="sec">Usuarios</h2><p class="demo">Operadores y mecánicos ven solo sus equipos asignados. Supervisores y jefe ven todo. Los avisos llegan al correo de cada uno.</p>
- <table class="t stack"><thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Equipos</th><th>Correo</th><th>Firma</th><th></th></tr></thead><tbody>${l.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.u)}</td><td>${esc(x.r)}</td><td>${['Supervisor','Jefe'].includes(x.r)?'Todos':(x.eqs||[]).length?x.eqs.map(esc).join(', '):'<span class="v-x">Sin equipo</span>'}</td><td>${esc(x.correo||'—')}</td><td>${x.firma?'<span class="v-ok">Guardada</span>':'—'}</td><td><div class="row"><button class="lnk" data-edituser="${esc(x.id)}">Editar</button>${x.id!==me().id?`<button class="lnk" data-deluser="${esc(x.id)}">Quitar</button>`:''}</div></td></tr>`).join('')}</tbody></table>
+ <table class="t stack"><thead><tr><th>Nombre</th><th>RUT</th><th>Cargo</th><th>Turno</th><th>Usuario</th><th>Rol</th><th>Equipos</th><th>Correo</th><th>Firma</th><th></th></tr></thead><tbody>${l.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td>${x.rut?esc(x.rut):'<span class="v-x">Falta</span>'}</td><td>${esc(x.cargo||'—')}</td><td>${esc(x.turno||'—')}</td><td>${esc(x.u)}</td><td>${esc(x.r)}</td><td>${['Supervisor','Jefe'].includes(x.r)?'Todos':(x.eqs||[]).length?x.eqs.map(esc).join(', '):'<span class="v-x">Sin equipo</span>'}</td><td>${esc(x.correo||'—')}</td><td>${x.firma?'<span class="v-ok">Guardada</span>':'—'}</td><td><div class="row"><button class="lnk" data-edituser="${esc(x.id)}">Editar</button>${x.id!==me().id?`<button class="lnk" data-deluser="${esc(x.id)}">Quitar</button>`:''}</div></td></tr>`).join('')}</tbody></table>
  <p></p><button class="btn" data-edituser="new">Agregar usuario</button></div>`;
 }
+const CARGOS={Operador:'Operador de equipo',Mecánico:'Mecánico',Supervisor:'Supervisor de maquinaria',Jefe:'Jefe de Maquinaria y Servicios'};
 function userForm(id){
- const x=id==='new'?{n:'',u:'',r:'Operador',eqs:[],correo:''}:S.users.find(u=>u.id===id);
+ const x=id==='new'?{n:'',u:'',r:'Operador',eqs:[],correo:'',rut:'',cargo:'',turno:''}:S.users.find(u=>u.id===id);
  openDlg(id==='new'?'Agregar usuario':'Editar usuario',`<form id="f-user" data-id="${esc(id)}">
- <label class="f" for="us-n">Nombre</label><input type="text" id="us-n" value="${esc(x.n)}" required>
- <label class="f" for="us-u">Usuario</label><input type="text" id="us-u" value="${esc(x.u)}" required autocomplete="off" autocapitalize="none">
+ <h3 class="grp">Datos del trabajador</h3>
+ <label class="f" for="us-n">Nombre completo</label><input type="text" id="us-n" value="${esc(x.n)}" required placeholder="Nombres y apellidos" autocomplete="off">
+ <label class="f" for="us-rut">RUT</label><input type="text" id="us-rut" value="${esc(x.rut||'')}" required placeholder="12.345.678-9" autocomplete="off" data-rut="1">
+ <label class="f" for="us-cg">Cargo</label><input type="text" id="us-cg" list="dl-cargos" value="${esc(x.cargo||'')}" required placeholder="Ej: Operador camión pluma">
+ <datalist id="dl-cargos">${['Operador camión pluma','Operador camión combustible','Operador retroexcavadora','Operador manipulador telescópico','Mecánico','Supervisor de maquinaria','Jefe de Maquinaria y Servicios'].map(c=>`<option value="${c}">`).join('')}</datalist>
+ <label class="f" for="us-tn">Turno</label><input type="text" id="us-tn" list="dl-turnos" value="${esc(x.turno||'')}" required placeholder="Ej: Turno A 7x7">
+ <datalist id="dl-turnos">${['Turno A','Turno B','Turno C','Turno A 7x7','Turno B 7x7','4x3','Administrativo'].map(c=>`<option value="${c}">`).join('')}</datalist>
+ <label class="f" for="us-c">Correo para avisos</label><input type="text" id="us-c" inputmode="email" value="${esc(x.correo||'')}">
+ <h3 class="grp">Acceso a la app</h3>
+ <label class="f" for="us-r">Rol</label><select id="us-r">${['Operador','Mecánico','Supervisor','Jefe'].map(r=>`<option ${r===x.r?'selected':''}>${r}</option>`).join('')}</select>
+ <label class="f" for="us-u">Usuario</label><input type="text" id="us-u" value="${esc(x.u)}" required autocomplete="off" autocapitalize="none" placeholder="Ej: gbesnier">
  <label class="f" for="us-p">Clave ${id==='new'?'':'(déjala vacía para no cambiarla)'}</label><input type="text" id="us-p" ${id==='new'?'required':''} autocomplete="off">
  <label class="f" for="us-pin">Código de firma ${id==='new'?'(si lo dejas vacío queda 1111)':'(vacío = no cambiar)'}</label><input type="text" inputmode="numeric" id="us-pin" pattern="[0-9]{4,6}" autocomplete="off">
- <label class="f" for="us-c">Correo para avisos</label><input type="text" id="us-c" inputmode="email" value="${esc(x.correo||'')}">
- <label class="f" for="us-r">Rol</label><select id="us-r">${['Operador','Mecánico','Supervisor','Jefe'].map(r=>`<option ${r===x.r?'selected':''}>${r}</option>`).join('')}</select>
  <label class="f">Equipos asignados (operador y mecánico)</label><div class="ck">${S.eq.map(e=>`<label><input type="checkbox" value="${esc(e.id)}" ${(x.eqs||[]).includes(e.id)?'checked':''}> ${esc(e.id)}</label>`).join('')}</div>
  ${id!=='new'?`<label class="f" for="us-file">Firma (imagen)</label><input type="file" id="us-file" accept="image/png,image/*" data-upsig="${esc(id)}">`:''}
  <p class="demo" id="us-err"></p><button class="btn" type="submit">Guardar</button></form>`);
@@ -373,7 +407,8 @@ function eqForm(id){
 }
 function perfil(){
  const u=me(),img=safeImg(u.firma);
- return `<div class="card"><h2 class="sec">Mi firma</h2><p class="demo">Sube una foto o imagen PNG de tu firma (fondo blanco o transparente). Después puedes firmar con ella confirmando tu código.</p>
+ return `<div class="card"><h2 class="sec">Mis datos</h2><div class="firmante"><b>${esc(u.n)}</b><span>RUT ${esc(u.rut||'sin RUT')}</span><span>${esc(u.cargo||'Sin cargo')}${u.turno?' · '+esc(u.turno):''}</span></div>${u.rut?'':'<p class="demo" style="color:var(--red)">Falta tu RUT: sin él no puedes firmar. '+(u.r==='Jefe'?'Complétalo en Usuarios.':'Pídeselo al jefe de maquinaria.')+'</p>'}</div>
+ <div class="card"><h2 class="sec">Mi firma</h2><p class="demo">Sube una foto o imagen PNG de tu firma (fondo blanco o transparente). Después puedes firmar con ella confirmando tu código.</p>
  ${img?`<img class="sigimg" src="${img}" alt="Tu firma" style="height:80px">`:'<p class="empty">Aún no tienes firma guardada.</p>'}
  <label class="f" for="pf-file">Subir firma</label><input type="file" id="pf-file" accept="image/png,image/*" data-upsig="me">
  ${img?`<p></p><button class="btn sec" data-delsig="1">Quitar firma guardada</button>`:''}</div>
@@ -400,42 +435,68 @@ const sigData=id=>{const c=document.getElementById(id);if(!c||c.dataset.vacia)re
 
 /* PDF */
 const T=s=>String(s??'').replace(/[✓✗•⇄⏻]/g,'');
+const CODIGO={PREUSO:'RF31-CCP2-R6',PAUTA:'RF31-CCP2-R3'};
+function qrDraw(doc,txt,x,y,size){
+ if(!window.qrcode)return;
+ const q=qrcode(0,'M');q.addData(txt);q.make();const n=q.getModuleCount(),c=size/n;
+ doc.setFillColor(0,0,0);
+ for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))doc.rect(x+k*c,y+r*c,c+0.02,c+0.02,'F');
+}
 function pdfPage(doc,r){
- const e=eqOf(r.eq)||{t:'',mod:''},def=r.tipo==='PREUSO'?PRE:PAU,W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
- let y=14;
- try{doc.addImage(LOGO,'JPEG',14,y,44,10)}catch(err){}
- doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.setTextColor(174,17,21);
- doc.text(r.tipo==='PREUSO'?'CHECK LIST PRE USO - PUNTOS CALIENTES':'PAUTA INSPECCION CERO FUGAS Y ROCE (500 h)',W-14,y+4,{align:'right'});
- doc.setFontSize(9);doc.setTextColor(90);doc.setFont('helvetica','normal');doc.text('RF31-CCP2 · Contrato CC-146 · Registro '+r.id,W-14,y+9.5,{align:'right'});
- y+=16;doc.setDrawColor(174,17,21);doc.setLineWidth(.6);doc.line(14,y,W-14,y);y+=6;
- doc.setTextColor(20);doc.setFontSize(10);
- const info=[['Equipo',r.eq+' · '+(TIPOS_EQ[e.t]||'')],['Marca / modelo',e.mod||''],['Fecha',fdate(r.f)],['Horómetro',r.horo+' h'],['Realizado por',r.u]];if(r.ot)info.push(['N° OT',r.ot]);
- info.forEach(([k,v],i)=>{const x=i%2?W/2+2:14,yy=y+Math.floor(i/2)*6;doc.setFont('helvetica','bold');doc.text(k+':',x,yy);doc.setFont('helvetica','normal');doc.text(T(v),x+28,yy)});
- y+=Math.ceil(info.length/2)*6+1;
- doc.setFont('helvetica','italic');doc.setFontSize(8.5);doc.setTextColor(90);
- const nota=r.tipo==='PREUSO'?'Revisión antes de iniciar la jornada, motor apagado y frío. BIEN / MAL / N/A. Con un punto MAL el equipo no opera hasta que el supervisor lo libere.':'Equipo lavado, frío y bloqueado. Criterios GCM-CHPC-001: línea seca, sin roce, no se mueve más de 5 mm, separación de 35 mm entre energías, soportes completos. OK / NC / N/A.';
- const nl2=doc.splitTextToSize(nota,W-28);doc.text(nl2,14,y+2);y+=nl2.length*4+4;doc.setTextColor(20);
- const hdr=()=>{doc.setFillColor(216,216,216);doc.rect(14,y-4.5,W-28,6.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text('N°   PUNTO REVISADO',16,y);doc.text('ESTADO',W-16,y,{align:'right'});y+=6};
- hdr();
- const nl=(need,h=true)=>{if(y+need>H-14){doc.addPage();y=18;if(h)hdr()}};
- let n=0;
- if(r.items)grupos(def,e.t).forEach(([g,its])=>{nl(12);doc.setFont('helvetica','bold');doc.setTextColor(174,17,21);doc.setFontSize(9.5);doc.text(g.toUpperCase(),17,y);y+=4.6;doc.setTextColor(20);
-  its.forEach(it=>{const v=r.items[it];n++;nl(6);doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(n+'.',17,y);doc.text(it,24,y);doc.setFont('helvetica','bold');
-   const t=v==='ok'?(r.tipo==='PREUSO'?'BIEN':'OK'):v==='x'?(r.tipo==='PREUSO'?'MAL':'NC'):v==='na'?'N/A':'-';
-   if(v==='ok')doc.setTextColor(15,138,70);else if(v==='x')doc.setTextColor(174,17,21);else doc.setTextColor(110);
-   doc.text(t,W-16,y,{align:'right'});doc.setTextColor(20);doc.setDrawColor(225);doc.setLineWidth(.2);doc.line(16,y+1.6,W-16,y+1.6);y+=5})});
+ const e=eqOf(r.eq)||{t:'',mod:''},def=r.tipo==='PREUSO'?PRE:PAU,pre=r.tipo==='PREUSO';
+ const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),L=12,R=W-12,CW=R-L;
+ const op=r.op||{n:r.u,f:r.f,metodo:r.metodo},ini=doc.internal.getNumberOfPages();
+ const gris=()=>doc.setFillColor(217,217,217),gris2=()=>doc.setFillColor(242,242,242),linea=()=>{doc.setDrawColor(90);doc.setLineWidth(.25)};
+ const txt=(t,x,y,o={})=>{doc.setFont('helvetica',o.b?'bold':(o.i?'italic':'normal'));doc.setFontSize(o.s||8.5);doc.setTextColor(...(o.c||[20,20,20]));doc.text(Array.isArray(t)?t.map(T):T(t),x,y,o.a?{align:o.a}:undefined)};
+ const celda=(x,y,w,h,t,o={})=>{linea();if(o.fill){o.fill();doc.rect(x,y,w,h,'FD')}else doc.rect(x,y,w,h);if(t!==undefined&&t!==''){const tx=o.a==='center'?x+w/2:o.a==='right'?x+w-1.5:x+1.5;let str=T(t);doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||8.5);while(doc.getTextWidth(str)>w-3&&str.length>3)str=str.slice(0,-2)+'…';txt(str,tx,y+h/2+1.1,o)}};
+ // ---- encabezado
+ let y=12;
+ const HH=19;celda(L,y,48,HH);try{doc.addImage(LOGO,'JPEG',L+4,y+5,40,9)}catch(err){}
+ celda(L+48,y,CW-48-56,HH);
+ txt(pre?'CHECK LIST PRE USO':'PAUTA INSPECCIÓN 500 h',L+48+(CW-104)/2,y+8,{b:true,s:12,a:'center'});
+ txt(pre?'PUNTOS CALIENTES · RF31 INCENDIO DE EQUIPOS':'CERO FUGAS Y ROCE · RF31 INCENDIO DE EQUIPOS',L+48+(CW-104)/2,y+13.5,{s:8,a:'center',c:[70,70,70]});
+ const rx=R-56;[['Código',CODIGO[r.tipo]],['Contrato','CC-146'],['Registro',r.id]].forEach(([k,v],n)=>{celda(rx,y+n*HH/3,20,HH/3,k,{fill:gris,b:true,s:7.5});celda(rx+20,y+n*HH/3,36,HH/3,v,{s:7.5})});
+ y+=HH+3;
+ // ---- datos
+ const info=[['Equipo',r.eq+' · '+(TIPOS_EQ[e.t]||''),'Fecha',fdate(r.f)],['Marca / modelo',e.mod||'','Horómetro',r.horo+' h'],pre?['Operador',op.n,'Turno',op.turno||'']:['Mecánico',op.n,'N° OT',r.ot||'']];
+ info.forEach(row=>{celda(L,y,28,5.5,row[0],{fill:gris,b:true,s:8});celda(L+28,y,CW/2-28,5.5,row[1]);celda(L+CW/2,y,28,5.5,row[2],{fill:gris,b:true,s:8});celda(L+CW/2+28,y,CW/2-28,5.5,row[3]);y+=5.5});
+ y+=2;
+ const nota=pre?'Revisar antes de iniciar la jornada, con motor apagado y frío. Con un punto MAL el equipo no opera y se avisa al supervisor y al mecánico.':'Equipo lavado, frío y bloqueado. Criterio GCM-CHPC-001: línea seca, sin roce, juego máx. 5 mm, 35 mm entre energías, soportes completos.';
+ const nl2=doc.splitTextToSize(nota,CW);txt(nl2,L,y+2.5,{i:true,s:7.5,c:[80,80,80]});y+=nl2.length*3.4+2;
+ // ---- tabla
+ const c1=10,cv=16,ci=CW-c1-3*cv,cols=pre?['BIEN','MAL','N/A']:['OK','NC','N/A'],vals=['ok','x','na'];
+ const hdr=()=>{celda(L,y,c1,6,'N°',{fill:gris,b:true,a:'center',s:8});celda(L+c1,y,ci,6,'ÍTEM A REVISAR',{fill:gris,b:true,s:8});cols.forEach((c,k)=>celda(L+c1+ci+k*cv,y,cv,6,c,{fill:gris,b:true,a:'center',s:8}));y+=6};
+ const nl=(need,h=true)=>{if(y+need>H-12){doc.addPage();y=14;if(h)hdr()}};
+ hdr();let n=0;
+ const RH=4.5;if(r.items)grupos(def,e.t).forEach(([g,its])=>{nl(9);celda(L,y,CW,RH,g.toUpperCase(),{fill:gris2,b:true,s:7.6});y+=RH;
+  its.forEach(it=>{n++;nl(RH);const v=r.items[it];celda(L,y,c1,RH,n,{a:'center',s:7.8});celda(L+c1,y,ci,RH,it,{s:7.8});
+   vals.forEach((vv,k)=>{const x=L+c1+ci+k*cv;celda(x,y,cv,RH,v===vv?'X':'',{a:'center',b:true,s:8.5,c:vv==='x'&&v==='x'?[192,0,0]:[20,20,20]})});y+=RH})});
+ // ---- hallazgos
  const hs=r._hal||S.hal.filter(h=>h.reg===r.id);
- if(hs.length){nl(14,false);y+=2;doc.setFont('helvetica','bold');doc.setTextColor(174,17,21);doc.text('HALLAZGOS',16,y);y+=5;doc.setTextColor(20);doc.setFont('helvetica','normal');
-  hs.forEach(h=>{const lines=doc.splitTextToSize(`- ${h.punto}: ${h.tipo}${h.obs?' - '+h.obs:''}. Estado: ${h.est||'ABIERTO'}${h.corr?'. Corrección: '+h.corr+' ('+h.ot+')':''}`,W-34);nl(lines.length*5,false);doc.text(lines,18,y);y+=lines.length*5})}
- if(r.obs){const lines=doc.splitTextToSize('Observaciones: '+T(r.obs),W-32);nl(lines.length*5+4,false);y+=2;doc.text(lines,16,y);y+=lines.length*5}
- nl(40,false);y+=4;
- const box=(x,titulo,nombre,fecha,img,obs,met)=>{doc.setDrawColor(150);doc.setLineWidth(.3);doc.rect(x,y,(W-34)/2,34);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(titulo,x+3,y+5);
-  if(img){try{doc.addImage(img,'JPEG',x+3,y+7,45,15)}catch(err){}}
-  doc.setFont('helvetica','normal');doc.text(T(nombre||'Pendiente'),x+3,y+27);doc.text(fecha?fdate(fecha)+(met?' · '+met:''):'',x+3,y+31.5);
-  if(obs){doc.setFontSize(8);doc.text(doc.splitTextToSize(T(obs),(W-34)/2-52),x+52,y+11)}};
- box(14,r.tipo==='PREUSO'?'FIRMA OPERADOR':'FIRMA MECANICO',r.u,r.f,safeImg(r.sig),null,r.metodo||'');
- box(14+(W-34)/2+6,'REVISION SUPERVISOR',r.firma?.n,r.firma?.f,safeImg(r.firma?.sig),r.firma?.obs,r.firma?.metodo||'');
- doc.setFontSize(7.5);doc.setTextColor(120);doc.text('Generado con la app Puntos calientes RF31 · Salfa Montajes · '+ahora(),14,H-8);
+ if(hs.length){y+=2.5;nl(10,false);celda(L,y,CW,5,pre?'PUNTOS EN MAL ESTADO':'HALLAZGOS (NC)',{fill:gris,b:true,s:8});y+=5;
+  hs.forEach((h,k)=>{const t=`${k+1}. ${h.punto} · ${h.tipo}${h.obs?' · '+h.obs:''} · Estado: ${h.est||'ABIERTO'}${h.corr?' · Corrección: '+h.corr+' ('+h.ot+')':''}`;const ls=doc.splitTextToSize(T(t),CW-3);nl(ls.length*3.8+1,false);linea();doc.rect(L,y,CW,ls.length*3.8+1);txt(ls,L+1.5,y+3.4,{s:7.8});y+=ls.length*3.8+1})}
+ // ---- observaciones
+ y+=2.5;const obsT=doc.splitTextToSize(T(r.obs||'Sin observaciones.'),CW-3);nl(obsT.length*3.8+7,false);
+ celda(L,y,CW,5,'OBSERVACIONES',{fill:gris,b:true,s:8});y+=5;linea();doc.rect(L,y,CW,obsT.length*3.8+1.5);txt(obsT,L+1.5,y+3.6,{s:7.8});y+=obsT.length*3.8+1.5;
+ // ---- firmas + QR
+ y+=3;nl(44,false);
+ const bw=(CW-40-4)/2,bh=42;
+ const caja=(x,titulo,d,img)=>{celda(x,y,bw,5.5,titulo,{fill:gris,b:true,s:7.8});let yy=y+5.5;
+  [['Nombre',d?d.n:''],['RUT',d?d.rut||'':''],['Cargo',d?d.cargo||'':''],['Turno',d?d.turno||'':''],['Fecha y hora',d?fdate(d.f):'']].forEach(([k,v])=>{celda(x,yy,22,4,k,{fill:gris2,s:7.2,b:true});celda(x+22,yy,bw-22,4,v,{s:7.2});yy+=4});
+  linea();doc.rect(x,yy,bw,y+bh-yy);
+  if(!d)txt('Pendiente de revisión',x+bw/2,yy+9,{i:true,s:8,a:'center',c:[130,130,130]});
+  else if(safeImg(img)){try{doc.addImage(img,'JPEG',x+bw/2-20,yy+.8,40,11.5)}catch(err){}}
+  else{txt('Firmado electrónicamente',x+bw/2,yy+6,{b:true,s:8,a:'center',c:[40,40,40]});txt('con código personal · ver QR',x+bw/2,yy+10,{s:7.2,a:'center',c:[90,90,90]})}
+  doc.setDrawColor(140);doc.line(x+8,y+bh-4.5,x+bw-8,y+bh-4.5);txt('Firma',x+bw/2,y+bh-1.5,{s:6.8,a:'center',c:[90,90,90]})};
+ caja(L,pre?'REALIZADO POR (OPERADOR)':'REALIZADO POR (MECÁNICO)',op,r.sig);
+ caja(L+bw+2,'REVISADO POR (SUPERVISOR)',r.firma,r.firma&&r.firma.sig);
+ const qx=R-40;celda(qx,y,40,5.5,'VALIDACIÓN',{fill:gris,b:true,s:7.8,a:'center'});linea();doc.rect(qx,y+5.5,40,bh-5.5);
+ qrDraw(doc,URL_VAL+'?v='+encodeURIComponent(r.id),qx+8,y+6.8,24);
+ txt('Escanee para validar',qx+20,y+bh-6,{s:6.8,a:'center',c:[60,60,60]});txt(r.id,qx+20,y+bh-2.5,{s:6.2,a:'center',b:true});
+ if(r.firma&&r.firma.obs){y+=bh+2;const ob=doc.splitTextToSize('Observación del supervisor: '+T(r.firma.obs),CW);nl(ob.length*3.6,false);txt(ob,L,y+3,{s:7.8});}
+ // ---- pie
+ const tot=doc.internal.getNumberOfPages();
+ for(let pg=ini;pg<=tot;pg++){doc.setPage(pg);txt('App Puntos calientes RF31 · Salfa Montajes · Generado '+fdate(ahora()),L,H-6,{s:6.8,c:[120,120,120]});txt('Página '+(pg-ini+1)+' de '+(tot-ini+1),R,H-6,{s:6.8,c:[120,120,120],a:'right'})}
 }
 function pdfDoc(regs){const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'});regs.forEach((r,i)=>{if(i)doc.addPage();pdfPage(doc,r)});return doc}
 const fname=r=>`${String(r.f).slice(0,10)} ${r.eq} ${r.tipo==='PREUSO'?'PRE USO':'PAUTA 500H'} ${r.id}.pdf`;
@@ -481,8 +542,8 @@ document.addEventListener('click',ev=>{
  if(d.deleq){openDlg('Quitar equipo',`<p>¿Quitar el equipo <b>${esc(d.deleq)}</b>? Sus registros se mantienen en las carpetas.</p><button class="btn" data-deleqok="${esc(d.deleq)}">Sí, quitar</button>`);return}
  if(d.deleqok){act('borrarEquipo',{id:d.deleqok},'Guardando…','Equipo quitado');return}
 });
-document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.reselect){ctx={eq:t.value};render()}
- if(t.dataset.upsig&&t.files[0]){const who=t.dataset.upsig;leerImg(t.files[0],img=>{if(who==='me')act('perfil',{firma:img},'Subiendo firma…','Firma guardada');else{const x=S.users.find(u=>u.id===who);act('guardarUsuario',{user:{id:x.id,u:x.u,n:x.n,r:x.r,correo:x.correo,eqs:x.eqs,firma:img}},'Subiendo firma…','Firma guardada')}})}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.rut){t.value=rutFmt(t.value)}if(t.dataset.reselect){ctx={eq:t.value};render()}
+ if(t.dataset.upsig&&t.files[0]){const who=t.dataset.upsig;leerImg(t.files[0],img=>{if(who==='me')act('perfil',{firma:img},'Subiendo firma…','Firma guardada');else{const x=S.users.find(u=>u.id===who);act('guardarUsuario',{user:{id:x.id,u:x.u,n:x.n,r:x.r,correo:x.correo,eqs:x.eqs,rut:x.rut,cargo:x.cargo,turno:x.turno,firma:img}},'Subiendo firma…','Firma guardada')}})}});
 document.addEventListener('submit',ev=>{
  ev.preventDefault();const f=ev.target;
  if(f.id==='f-login'){api('login',{u:f.querySelector('#l-u').value,p:f.querySelector('#l-p').value},'Entrando…').then(()=>{view='panel';ctx={};render()}).catch(e=>err(f,'#l-err',e.message));return}
@@ -490,19 +551,20 @@ document.addEventListener('submit',ev=>{
  if(f.id==='f-corr'){act('corregir',{id:f.dataset.id,corr:f.querySelector('#c-txt').value,ot:f.querySelector('#c-ot').value},'Guardando…','Corrección registrada. El supervisor debe verificarla.');return}
  if(f.id==='f-det'){act('detener',{eq:f.dataset.id,motivo:f.querySelector('#dt-m').value},'Guardando…',f.dataset.id+' detenido');return}
  if(f.id==='f-user'){const id=f.dataset.id,pin=f.querySelector('#us-pin').value;if(pin&&!/^[0-9]{4,6}$/.test(pin)){err(f,'#us-err','El código debe tener de 4 a 6 números.');return}
-  act('guardarUsuario',{user:{id:id==='new'?'':id,n:f.querySelector('#us-n').value.trim(),u:f.querySelector('#us-u').value.trim(),clave:f.querySelector('#us-p').value,pin,correo:f.querySelector('#us-c').value.trim(),r:f.querySelector('#us-r').value,eqs:[...f.querySelectorAll('.ck input:checked')].map(i=>i.value)}},'Guardando…','Usuario guardado');return}
+  const rut=f.querySelector('#us-rut').value;if(!rutOk(rut)){err(f,'#us-err','El RUT no es válido. Revisa el número y el dígito verificador.');return}
+  act('guardarUsuario',{user:{id:id==='new'?'':id,n:f.querySelector('#us-n').value.trim(),rut:rutFmt(rut),cargo:f.querySelector('#us-cg').value.trim(),turno:f.querySelector('#us-tn').value.trim(),u:f.querySelector('#us-u').value.trim(),clave:f.querySelector('#us-p').value,pin,correo:f.querySelector('#us-c').value.trim(),r:f.querySelector('#us-r').value,eqs:[...f.querySelectorAll('.ck input:checked')].map(i=>i.value)}},'Guardando…','Usuario guardado');return}
  if(f.id==='f-eq'){const id=f.dataset.id;act('guardarEquipo',{nuevo:id==='new',eq:{id:id==='new'?f.querySelector('#eq-id').value:id,t:f.querySelector('#eq-t').value,mod:f.querySelector('#eq-m').value.trim(),horo:+f.querySelector('#eq-h').value||0,ult:+f.querySelector('#eq-u').value||0}},'Guardando…','Equipo guardado');return}
  if(f.id==='f-firma'){const r=S.reg.find(x=>x.id===f.dataset.id),g=getSig('sig-sup');if(g.err){err(f,'#fi-err',g.err);return}
-  const obs=f.querySelector('#fi-obs').value,firmado={...r,sig:(FIRMAS[r.id]||{}).sig||'',firma:{n:me().n,f:ahora(),obs,sig:g.img,metodo:g.metodo}};
+  const u1=me(),fh=ahora(),obs=f.querySelector('#fi-obs').value,firmado={...r,sig:(FIRMAS[r.id]||{}).sig||'',firma:{n:u1.n,rut:u1.rut,cargo:u1.cargo,turno:u1.turno,f:fh,obs,sig:g.img,metodo:g.metodo}};
   FIRMAS[r.id]={sig:firmado.sig,sup:g.img};
-  act('firmar',{id:r.id,obs,sig:g.send,detener:!!f.querySelector('#fi-det')?.checked,pdf:pdfB64(firmado),pdfName:fname(r)},'Firmando y guardando PDF…','Revisión firmada');return}
+  act('firmar',{id:r.id,obs,f:fh,sig:g.send,detener:!!f.querySelector('#fi-det')?.checked,pdf:pdfB64(firmado),pdfName:fname(r)},'Firmando y guardando PDF…','Revisión firmada');return}
  if(f.id!=='f-pre'&&f.id!=='f-pau')return;
  const {items,falta,x}=leer(f);
  if(falta){err(f,'#falta','Faltan '+falta+' puntos por marcar.');return}
  if(f.id==='f-pau'&&x.some(i=>i.tipo==='Condición subestándar'||!i.tipo)){err(f,'#falta','Indica el tipo de hallazgo en cada NC.');return}
  const g=getSig('sig');if(g.err){err(f,'#falta',g.err);return}
  const e=eqOf(ctx.eq),pre=f.id==='f-pre',horo=Math.max(e.horo,+f.querySelector('#horo').value||e.horo);
- const reg={id:'R'+Date.now().toString(36).toUpperCase(),tipo:pre?'PREUSO':'PAUTA',eq:e.id,f:ahora(),u:me().n,horo,x:x.length,items,obs:f.querySelector('#obs')?.value||'',ot:f.querySelector('#ot')?.value||'',sig:g.img,metodo:g.metodo,_hal:x.map(i=>({...i,est:'ABIERTO'}))};
+ const u0=me(),reg={id:nuevoId(),op:{n:u0.n,rut:u0.rut,cargo:u0.cargo,turno:u0.turno,f:ahora(),metodo:g.metodo},tipo:pre?'PREUSO':'PAUTA',eq:e.id,f:ahora(),u:me().n,horo,x:x.length,items,obs:f.querySelector('#obs')?.value||'',ot:f.querySelector('#ot')?.value||'',sig:g.img,metodo:g.metodo,_hal:x.map(i=>({...i,est:'ABIERTO'}))};
  FIRMAS[reg.id]={sig:g.img,sup:''};
  api('registro',{reg:{id:reg.id,tipo:reg.tipo,eq:reg.eq,f:reg.f,horo,items,obs:reg.obs,ot:reg.ot},hal:x,sig:g.send,pdf:pdfB64(reg),pdfName:fname(reg)},'Enviando y guardando PDF…').then(j=>{
   if(j.msg==='DETENIDO'&&pre){ctx={eq:e.id,stop:{eq:e.id,n:x.length}};render();scrollTo(0,0);return}
@@ -510,7 +572,8 @@ document.addEventListener('submit',ev=>{
  }).catch(()=>{});
 });
 render();
-if(TOKEN)api('state',{},'Cargando…').then(render).catch(()=>{});
+if(VAL_ID)api('validar',{id:VAL_ID},'Validando…').then(j=>{VAL=j;render()}).catch(()=>{VAL='err';render()});
+else if(TOKEN)api('state',{},'Cargando…').then(render).catch(()=>{});
 }
 </script>
 </body>

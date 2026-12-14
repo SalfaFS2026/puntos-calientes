@@ -185,7 +185,8 @@ const eqOf=id=>S.eq.find(e=>e.id===id);
 const nomEq=e=>TIPOS_EQ[e.t]||e.t;
 const proxima=e=>e.ult+500,restan=e=>proxima(e)-e.horo;
 function pautaEstado(e){const r=restan(e);return r<0?['c-bad','Pauta vencida hace '+(-r)+' h']:r<=50?['c-warn','Pauta en '+r+' h']:['c-ok','Pauta en '+r+' h']}
-const preHoy=id=>S.reg.some(r=>r.tipo==='PREUSO'&&r.eq===id&&String(r.f).startsWith(hoy()));
+const vivos=()=>S.reg.filter(r=>!r.anu);
+const preHoy=id=>vivos().some(r=>r.tipo==='PREUSO'&&r.eq===id&&String(r.f).startsWith(hoy()));
 const halAb=id=>S.hal.filter(h=>h.eq===id&&h.est!=='CERRADO');
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),3800)}
 function cargando(on,t){let el=document.getElementById('busy');if(!el){el=document.createElement('div');el.id='busy';el.className='busy';document.body.appendChild(el)}el.textContent=t||'Guardando…';el.classList.toggle('on',!!on)}
@@ -215,7 +216,7 @@ function render(){
  const u=me(),who=document.getElementById('who'),bell=document.getElementById('bell');
  who.hidden=bell.hidden=!u;
  if(u){who.textContent=u.n+' · '+u.r+' ⏻';const v=vistos();document.getElementById('nav-count').textContent=S.av.filter(a=>!v.includes(a.id)).length}
- const porFirmar=S?S.reg.filter(r=>!r.firma).length:0;
+ const porFirmar=S?vivos().filter(r=>!r.firma).length:0;
  document.getElementById('tabs').innerHTML=(u?TABS[u.r]||[]:[]).map(([k,t])=>`<button data-tab="${k}" class="${k===view?'on':''}">${t}${k==='revisar'&&porFirmar?'<b>'+porFirmar+'</b>':''}</button>`).join('');
  const v=document.getElementById('view');
  if(VAL_ID){who.hidden=bell.hidden=true;document.getElementById('tabs').innerHTML='';v.innerHTML=valView();return}
@@ -227,7 +228,8 @@ function valView(){
  if(!VAL)return `<div class="card login"><p class="empty">Validando documento…</p></div>`;
  if(VAL==='err')return `<div class="card login"><h2 class="sec">No se pudo validar</h2><p>Revisa tu conexión e intenta de nuevo.</p></div>`;
  if(!VAL.data)return `<div class="card login"><div class="state st-bad">DOCUMENTO NO ENCONTRADO</div><p>El folio <b>${esc(VAL_ID)}</b> no existe en el sistema de puntos calientes RF31. Este documento no es válido.</p></div>`;
- const d=VAL.data,f=(t,x)=>x?`<div class="firmante"><small>${t}</small><b>${esc(x.n)}</b><span>${x.rut?'RUT '+esc(x.rut):''}${x.cargo?' · '+esc(x.cargo):''}</span><span>${fdate(x.f)} · ${esc(x.metodo||'')}</span></div>`:`<div class="firmante"><small>${t}</small><span>Pendiente</span></div>`;
+ const d=VAL.data;if(d.anu)return `<div class="card login"><div class="state st-bad">DOCUMENTO ANULADO</div><p style="margin:12px 0 4px"><b>${NOM[d.tipo]||d.tipo} · ${esc(d.eq)}</b> · Folio ${esc(d.id)} · ${fdate(d.f)}</p><p>Este registro fue anulado por <b>${esc(d.anu.n)}</b> el ${fdate(d.anu.f)}.<br>Motivo: ${esc(d.anu.motivo)}</p><p class="demo">No tiene validez como evidencia.</p></div>`;
+ const f=(t,x)=>x?`<div class="firmante"><small>${t}</small><b>${esc(x.n)}</b><span>${x.rut?'RUT '+esc(x.rut):''}${x.cargo?' · '+esc(x.cargo):''}</span><span>${fdate(x.f)} · ${esc(x.metodo||'')}</span></div>`:`<div class="firmante"><small>${t}</small><span>Pendiente</span></div>`;
  return `<div class="card login"><div class="state st-ok">DOCUMENTO VÁLIDO</div>
  <p style="margin:12px 0 4px"><b>${NOM[d.tipo]||d.tipo} · ${esc(d.eq)}</b> ${esc(d.tipoEq)}</p>
  <p style="margin:0;color:var(--mut)">Folio ${esc(d.id)} · ${fdate(d.f)} · Horómetro ${esc(d.horo)} h${d.ot?' · '+esc(d.ot):''}</p>
@@ -243,7 +245,7 @@ function login(){
  <p class="demo" style="margin-top:12px">¿No tienes usuario? Pídeselo al jefe de maquinaria.</p></form>`;
 }
 function eqCard(e){
- const det=e.est==='DETENIDO',[pc,pt]=pautaEstado(e),ab=halAb(e.id).length,pct=Math.max(0,Math.min(100,(e.horo-e.ult)/500*100)),sf=S.reg.filter(r=>r.eq===e.id&&!r.firma).length;
+ const det=e.est==='DETENIDO',[pc,pt]=pautaEstado(e),ab=halAb(e.id).length,pct=Math.max(0,Math.min(100,(e.horo-e.ult)/500*100)),sf=vivos().filter(r=>r.eq===e.id&&!r.firma).length;
  return `<div class="card eq"><div><h2>${esc(e.id)}</h2><div class="m">${esc(nomEq(e))} · ${esc(e.mod)}</div></div>
   <div class="state ${det?'st-bad':'st-ok'}">${det?'DETENIDO · NO OPERAR':'OPERATIVO'}</div>
   ${det&&e.motivo?`<small class="demo" style="margin:0">Motivo: ${esc(e.motivo)}</small>`:''}
@@ -265,7 +267,7 @@ function acciones(e,sf){
 function panel(){
  const L=myEqs();
  if(!L.length)return `<div class="card"><p class="empty">No tienes equipos asignados. Pídele al jefe de maquinaria que te asigne uno.</p></div>`;
- const det=L.filter(e=>e.est==='DETENIDO').length,pre=L.filter(e=>preHoy(e.id)).length,ab=S.hal.filter(h=>h.est!=='CERRADO').length,sf=S.reg.filter(r=>!r.firma).length,ven=L.filter(e=>restan(e)<=50).length;
+ const det=L.filter(e=>e.est==='DETENIDO').length,pre=L.filter(e=>preHoy(e.id)).length,ab=S.hal.filter(h=>h.est!=='CERRADO').length,sf=vivos().filter(r=>!r.firma).length,ven=L.filter(e=>restan(e)<=50).length;
  return `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn sec" data-refresh="1">↻ Actualizar</button></div>
  <div class="kpis"><div class="kpi"><b style="color:var(--ok)">${L.length-det}</b><span>Operativos</span></div><div class="kpi"><b style="color:var(--red)">${det}</b><span>Detenidos</span></div><div class="kpi"><b>${pre}/${L.length}</b><span>Pre uso de hoy</span></div><div class="kpi"><b>${ven}</b><span>Pautas por vencer</span></div><div class="kpi"><b>${ab}</b><span>Hallazgos abiertos</span></div><div class="kpi"><b>${sf}</b><span>Por firmar</span></div></div>
  <div class="grid">${L.map(eqCard).join('')}</div>`;
@@ -316,27 +318,28 @@ function pauta(){
  ${sigBox('sig','Firma del mecánico')}
  <p class="demo" id="falta"></p><button class="btn" type="submit">Guardar pauta</button></form>`;
 }
-function liReg(r,sign){return `<div class="li"><div><p><b>${NOM[r.tipo]} · ${esc(r.eq)}</b> ${r.x?`<span class="chip c-bad">${r.x} en mal estado</span>`:'<span class="chip c-ok">Todo bien</span>'} ${r.firma?'<span class="chip c-ok">Firmado</span>':'<span class="chip c-warn">Sin firma</span>'}</p><small>${fdate(r.f)} · ${esc(r.u)} · horómetro ${r.horo} h${r.firma?' · firmó '+esc(r.firma.n):''}</small></div><div class="row">${sign?`<button class="btn ok" data-revisar="${esc(r.id)}">Revisar y firmar</button>`:`<button class="btn sec" data-ver="${esc(r.id)}">Ver</button>`}<button class="btn sec" data-pdf="${esc(r.id)}">PDF</button></div></div>`}
+function liReg(r,sign){return `<div class="li"><div><p><b>${NOM[r.tipo]} · ${esc(r.eq)}</b> ${r.x?`<span class="chip c-bad">${r.x} en mal estado</span>`:'<span class="chip c-ok">Todo bien</span>'} ${r.anu?'<span class="chip">ANULADO</span>':r.firma?'<span class="chip c-ok">Firmado</span>':'<span class="chip c-warn">Sin firma</span>'}</p><small>${fdate(r.f)} · ${esc(r.u)} · horómetro ${r.horo} h${r.firma?' · firmó '+esc(r.firma.n):''}</small></div><div class="row">${sign?`<button class="btn ok" data-revisar="${esc(r.id)}">Revisar y firmar</button>`:`<button class="btn sec" data-ver="${esc(r.id)}">Ver</button>`}<button class="btn sec" data-pdf="${esc(r.id)}">PDF</button></div></div>`}
 function mis(){const l=S.reg.filter(r=>r.u===me().n);return `<div class="card list"><h2 class="sec">Mis registros</h2>${l.length?l.map(r=>liReg(r)).join(''):'<p class="empty">Aún no tienes registros.</p>'}</div>`}
 function hallazgos(){
  const r=me().r,l=S.hal.slice().sort((a,b)=>(a.est==='CERRADO')-(b.est==='CERRADO'));
  return `<div class="card list"><h2 class="sec">Hallazgos</h2>${l.length?l.map(h=>{
-  const c=h.est==='ABIERTO'?'c-bad':h.est==='CORREGIDO'?'c-warn':'c-ok';let act='';
+  const c=h.est==='ABIERTO'?'c-bad':h.est==='CORREGIDO'?'c-warn':h.est==='ANULADO'?'':'c-ok';let act='';
   if(['Mecánico','Jefe'].includes(r)&&h.est==='ABIERTO')act=`<button class="btn" data-corr="${esc(h.id)}">Registrar corrección</button>`;
   if(isSup()&&h.est==='CORREGIDO')act=`<button class="btn ok" data-cerrar="${esc(h.id)}">Verificar y cerrar</button>`;
   return `<div class="li"><div><p><b>${esc(h.eq)}</b> · ${esc(h.punto)} <span class="chip ${c}">${esc(h.est)}</span></p><small>${esc(h.org)} · ${esc(h.tipo)}${h.obs?' · '+esc(h.obs):''}${h.corr?' · Corrección: '+esc(h.corr)+' ('+esc(h.ot)+')':''}</small></div>${act}</div>`}).join(''):'<p class="empty">Sin hallazgos.</p>'}</div>`;
 }
 function revisar(){
- const p=S.reg.filter(r=>!r.firma),f=S.reg.filter(r=>r.firma).slice(0,10);
+ const p=vivos().filter(r=>!r.firma),f=vivos().filter(r=>r.firma).slice(0,10);
  return `<div class="card list"><h2 class="sec">Pendientes de revisión</h2><p class="demo">Abre cada registro, revisa los puntos, agrega una observación si corresponde y firma. Si algo no está bien, puedes detener el equipo desde la misma revisión.</p>${p.length?p.map(r=>liReg(r,true)).join(''):'<p class="empty">Todo revisado y firmado.</p>'}</div>
  <div class="card list"><h2 class="sec">Últimos firmados</h2>${f.length?f.map(r=>liReg(r)).join(''):'<p class="empty">Sin registros firmados.</p>'}</div>`;
 }
 function firmanteHtml(d,img){return `<div class="firmante"><b>${esc(d.n)}</b><span>${d.rut?'RUT '+esc(d.rut):''}${d.cargo?' · '+esc(d.cargo):''}${d.turno?' · '+esc(d.turno):''}</span><span>${fdate(d.f)}${d.metodo?' · '+esc(d.metodo):''}</span></div>${safeImg(img)?`<img class="sigimg" src="${safeImg(img)}" alt="Firma de ${esc(d.n)}">`:''}`}
 function detalle(r){
+ const anuB=r.anu?`<div class="state st-bad" style="margin-bottom:8px">ANULADO</div><p style="margin:0 0 8px"><b>Anulado por ${esc(r.anu.n)}</b> · ${fdate(r.anu.f)}<br>Motivo: ${esc(r.anu.motivo)}</p>`:'';
  const def=r.tipo==='PREUSO'?PRE:PAU,e=eqOf(r.eq)||{t:''};let rows='';
  if(r.items)grupos(def,e.t).forEach(([g,its])=>{rows+=`<tr><td colspan="2" style="color:var(--red);font-weight:700">${g}</td></tr>`;its.forEach(it=>{const v=r.items[it];rows+=`<tr><td>${esc(it)}</td><td class="${v==='ok'?'v-ok':v==='x'?'v-x':''}">${v==='ok'?(r.tipo==='PREUSO'?'✓ Bien':'OK'):v==='x'?(r.tipo==='PREUSO'?'✗ Mal':'NC'):v==='na'?'N/A':'—'}</td></tr>`})});
  const hs=S.hal.filter(h=>h.reg===r.id);
- return `<p><b>Equipo:</b> ${esc(r.eq)} · <b>Fecha:</b> ${fdate(r.f)} · <b>Horómetro:</b> ${r.horo} h${r.ot?' · <b>OT:</b> '+esc(r.ot):''}</p>
+ return anuB+`<p><b>Equipo:</b> ${esc(r.eq)} · <b>Fecha:</b> ${fdate(r.f)} · <b>Horómetro:</b> ${r.horo} h${r.ot?' · <b>OT:</b> '+esc(r.ot):''}</p>
  <h3 class="grp">Realizado por</h3>${firmanteHtml(r.op||{n:r.u,metodo:r.metodo,f:r.f},r.sig)}
  ${r.obs?`<p><b>Observaciones:</b> ${esc(r.obs)}</p>`:''}
  <table class="t"><tr><th>Punto</th><th>Estado</th></tr>${rows}</table>
@@ -344,14 +347,14 @@ function detalle(r){
  ${r.firma?`<h3 class="grp">Revisión del supervisor</h3>${firmanteHtml(r.firma,r.firma.sig)}${r.firma.obs?'<p><b>Observación:</b> '+esc(r.firma.obs)+'</p>':''}`:''}
  ${typeof r.pdf==='string'&&r.pdf.startsWith('https://')?`<p><a href="${esc(r.pdf)}" target="_blank" rel="noopener">Abrir PDF guardado en Drive</a></p>`:''}`;
 }
-async function verReg(id){let r=S.reg.find(x=>x.id===id);if(!r)return;try{[r]=await conFirmas([r])}catch(e){return}openDlg(`${NOM[r.tipo]} · ${r.eq}`,detalle(r)+`<p></p><button class="btn sec" data-pdf="${esc(r.id)}">Descargar PDF</button>`)}
+async function verReg(id){let r=S.reg.find(x=>x.id===id);if(!r)return;try{[r]=await conFirmas([r])}catch(e){return}openDlg(`${NOM[r.tipo]} · ${r.eq}`,detalle(r)+`<p></p><div class="row"><button class="btn sec" data-pdf="${esc(r.id)}">Descargar PDF</button>${me().r==='Jefe'&&!r.anu?`<button class="btn sec" data-anular="${esc(r.id)}" style="color:var(--red)">Anular registro</button>`:''}</div>`)}
 async function revisarReg(id){
  let r=S.reg.find(x=>x.id===id);if(!r)return;try{[r]=await conFirmas([r])}catch(e){return}const e=eqOf(r.eq);
  openDlg(`Revisar ${NOM[r.tipo]} · ${r.eq}`,detalle(r)+`<form id="f-firma" data-id="${esc(r.id)}"><h3 class="grp">Tu revisión</h3>
  <label class="f" for="fi-obs">Observación del supervisor</label><textarea id="fi-obs" placeholder="Ej: Conforme / Se revisó en terreno"></textarea>
  ${sigBox('sig-sup','Firma del supervisor')}
  ${e&&e.est!=='DETENIDO'?`<div class="ck" style="margin:10px 0"><label><input type="checkbox" id="fi-det"> Detener el equipo después de firmar</label></div>`:''}
- <p class="demo" id="fi-err"></p><div class="row"><button class="btn ok" type="submit">Firmar revisión</button><button class="btn sec" type="button" data-pdf="${esc(r.id)}">PDF</button></div></form>`);
+ <p class="demo" id="fi-err"></p><div class="row"><button class="btn ok" type="submit">Firmar revisión</button><button class="btn sec" type="button" data-pdf="${esc(r.id)}">PDF</button>${me().r==='Jefe'?`<button class="btn sec" type="button" data-anular="${esc(r.id)}" style="color:var(--red)">Anular registro</button>`:''}</div></form>`);
  document.querySelectorAll('#dlg canvas.sig').forEach(initSig);
 }
 function carpetas(){
@@ -361,7 +364,7 @@ function carpetas(){
  const drive=typeof S.drive==='string'&&S.drive.startsWith('https://')?S.drive:'';
  return `<div class="card tree"><h2 class="sec">Carpetas del RF31</h2><p class="demo">Cada registro se guarda solo como PDF en Google Drive con esta misma estructura. Puedes bajarlo aquí o abrirlo en Drive.</p>
  ${drive?`<p><a class="btn sec" href="${esc(drive)}" target="_blank" rel="noopener">Abrir carpeta en Google Drive</a></p>`:''}
- ${Object.entries(tree).map(([a,ms])=>`<details open><summary>📁 ${a}</summary>${Object.entries(ms).sort().reverse().map(([m,eqs])=>`<details open style="margin-left:14px"><summary>📁 ${m}</summary>${Object.entries(eqs).map(([eq,rs])=>`<details open style="margin-left:14px"><summary>📁 ${esc(eq)} <button class="lnk" data-pdfmes="${esc(a)}|${m}|${esc(eq)}">PDF del mes</button></summary>${rs.map(r=>`<div class="file"><span>📄 ${NOM[r.tipo]} ${fdate(r.f)} ${r.firma?'':'<span class="chip c-warn">sin firma</span>'}</span><span><button class="lnk" data-ver="${esc(r.id)}">Ver</button><button class="lnk" data-pdf="${esc(r.id)}">PDF</button></span></div>`).join('')}</details>`).join('')}</details>`).join('')}</details>`).join('')||'<p class="empty">Aún no hay registros.</p>'}
+ ${Object.entries(tree).map(([a,ms])=>`<details open><summary>📁 ${a}</summary>${Object.entries(ms).sort().reverse().map(([m,eqs])=>`<details open style="margin-left:14px"><summary>📁 ${m}</summary>${Object.entries(eqs).map(([eq,rs])=>`<details open style="margin-left:14px"><summary>📁 ${esc(eq)} <button class="lnk" data-pdfmes="${esc(a)}|${m}|${esc(eq)}">PDF del mes</button></summary>${rs.map(r=>`<div class="file"><span>📄 ${NOM[r.tipo]} ${fdate(r.f)} ${r.anu?'<span class="chip">ANULADO</span>':r.firma?'':'<span class="chip c-warn">sin firma</span>'}</span><span><button class="lnk" data-ver="${esc(r.id)}">Ver</button><button class="lnk" data-pdf="${esc(r.id)}">PDF</button></span></div>`).join('')}</details>`).join('')}</details>`).join('')}</details>`).join('')||'<p class="empty">Aún no hay registros.</p>'}
  <details open><summary>📁 RF31-CCP2-R3 Registro de hallazgos</summary>${hc.length?hc.map(h=>`<div class="file"><span>📄 ${esc(h.eq)} · ${esc(h.punto)} · ${esc(h.ot)}</span></div>`).join(''):'<p class="empty">Sin hallazgos cerrados.</p>'}</details></div>`;
 }
 function usuarios(){
@@ -494,6 +497,9 @@ function pdfPage(doc,r){
  qrDraw(doc,URL_VAL+'?v='+encodeURIComponent(r.id),qx+8,y+6.8,24);
  txt('Escanee para validar',qx+20,y+bh-6,{s:6.8,a:'center',c:[60,60,60]});txt(r.id,qx+20,y+bh-2.5,{s:6.2,a:'center',b:true});
  if(r.firma&&r.firma.obs){y+=bh+2;const ob=doc.splitTextToSize('Observación del supervisor: '+T(r.firma.obs),CW);nl(ob.length*3.6,false);txt(ob,L,y+3,{s:7.8});}
+ // ---- anulado
+ if(r.anu){const tot0=doc.internal.getNumberOfPages();for(let pg=ini;pg<=tot0;pg++){doc.setPage(pg);try{doc.setGState(new doc.GState({opacity:.16}))}catch(err){}doc.setTextColor(192,0,0);doc.setFont('helvetica','bold');doc.setFontSize(110);doc.text('ANULADO',W/2-62,H/2+60,{angle:50});try{doc.setGState(new doc.GState({opacity:1}))}catch(err){}}
+  doc.setPage(ini);doc.setFillColor(255,235,235);doc.setDrawColor(192,0,0);doc.rect(L,4,CW,7,'FD');txt('ANULADO por '+r.anu.n+' el '+fdate(r.anu.f)+' · Motivo: '+r.anu.motivo,L+2,8.7,{b:true,s:7.5,c:[150,0,0]});}
  // ---- pie
  const tot=doc.internal.getNumberOfPages();
  for(let pg=ini;pg<=tot;pg++){doc.setPage(pg);txt('App Puntos calientes RF31 · Salfa Montajes · Generado '+fdate(ahora()),L,H-6,{s:6.8,c:[120,120,120]});txt('Página '+(pg-ini+1)+' de '+(tot-ini+1),R,H-6,{s:6.8,c:[120,120,120],a:'right'})}
@@ -528,6 +534,11 @@ document.addEventListener('click',ev=>{
  if(d.clear){const c=document.getElementById(d.clear);c.getContext('2d').clearRect(0,0,c.width,c.height);c.dataset.vacia='1';return}
  if(d.delsig){act('perfil',{firma:''},'Guardando…','Firma quitada');return}
  if(d.ver){verReg(d.ver);return}
+ if(d.anular){const r=S.reg.find(x=>x.id===d.anular),e=eqOf(r.eq);openDlg('Anular registro',`<p><b>${NOM[r.tipo]} · ${esc(r.eq)}</b> del ${fdate(r.f)}, hecho por ${esc(r.u)}.</p>
+  <p class="demo">El registro no se borra: queda marcado ANULADO con tu nombre, la fecha y el motivo. Su PDF se reemplaza por uno con la marca ANULADO y el QR mostrará que fue anulado. Sus hallazgos abiertos también se anulan.</p>
+  <form id="f-anu" data-id="${esc(r.id)}"><label class="f" for="an-m">Motivo de la anulación</label><textarea id="an-m" required minlength="5" placeholder="Ej: El operador marcó MAL por error, el punto está en buen estado (revisado en terreno)"></textarea>
+  ${e&&e.est==='DETENIDO'?`<div class="ck" style="margin:10px 0"><label><input type="checkbox" id="an-lib" checked> Liberar ${esc(r.eq)} (está detenido)</label></div>`:''}
+  <p class="demo" id="an-err"></p><button class="btn" type="submit">Anular registro</button></form>`);return}
  if(d.revisar){revisarReg(d.revisar);return}
  if(d.pdf){const r=S.reg.find(x=>x.id===d.pdf);bajar([r],fname(r));return}
  if(d.pdfmes){const [a,m,eq]=d.pdfmes.split('|');const tipo=Object.keys(CARP).find(k=>CARP[k]===a);const rs=S.reg.filter(r=>r.tipo===tipo&&r.eq===eq&&String(r.f).startsWith(m)).reverse();bajar(rs,`${m} ${eq} ${tipo==='PREUSO'?'PRE USO':'PAUTAS 500H'}.pdf`);return}
@@ -548,6 +559,9 @@ document.addEventListener('submit',ev=>{
  ev.preventDefault();const f=ev.target;
  if(f.id==='f-login'){api('login',{u:f.querySelector('#l-u').value,p:f.querySelector('#l-p').value},'Entrando…').then(()=>{view='panel';ctx={};render()}).catch(e=>err(f,'#l-err',e.message));return}
  if(f.id==='f-pin'){const pin=f.querySelector('#pf-pin').value,pw=f.querySelector('#pf-pw').value;if(!pin&&!pw){err(f,'#pf-err','No hay cambios.');return}if(pin&&!/^[0-9]{4,6}$/.test(pin)){err(f,'#pf-err','El código debe tener de 4 a 6 números.');return}act('perfil',{pin,clave:pw},'Guardando…','Datos guardados');return}
+ if(f.id==='f-anu'){const motivo=f.querySelector('#an-m').value.trim();if(motivo.length<5){err(f,'#an-err','Escribe el motivo.');return}
+  let r=S.reg.find(x=>x.id===f.dataset.id);conFirmas([r]).then(([full])=>{const anu={n:me().n,rut:me().rut,f:ahora(),motivo};
+   act('anular',{id:r.id,motivo,liberar:!!f.querySelector('#an-lib')?.checked,pdf:pdfB64({...full,anu}),pdfName:fname(r).replace('.pdf',' ANULADO.pdf')},'Anulando…','Registro anulado').then(j=>{if(j&&j.msg)toast(j.msg)})}).catch(()=>{});return}
  if(f.id==='f-corr'){act('corregir',{id:f.dataset.id,corr:f.querySelector('#c-txt').value,ot:f.querySelector('#c-ot').value},'Guardando…','Corrección registrada. El supervisor debe verificarla.');return}
  if(f.id==='f-det'){act('detener',{eq:f.dataset.id,motivo:f.querySelector('#dt-m').value},'Guardando…',f.dataset.id+' detenido');return}
  if(f.id==='f-user'){const id=f.dataset.id,pin=f.querySelector('#us-pin').value;if(pin&&!/^[0-9]{4,6}$/.test(pin)){err(f,'#us-err','El código debe tener de 4 a 6 números.');return}

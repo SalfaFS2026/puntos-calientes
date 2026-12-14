@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puntos calientes RF31</title>
+<meta name="claude:search" content="Prototipo de aplicación móvil para un programa de inspección de puntos calientes en camiones y equipos. Cada usuario entra con clave, ve sus equipos asignados y firma dibujando, con su firma guardada o con un código: el operador hace el check list pre uso, el mecánico la pauta de inspección y el supervisor revisa, firma, libera o detiene el equipo. Incluye avisos, recordatorios, carpetas de registros, descarga en PDF y administración de usuarios y equipos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#ae1115;--red2:#8c0d10;--bg:light-dark(#f4f4f5,#121214);--card:light-dark(#fff,#1d1d21);--ink:light-dark(#1d1d1f,#ececef);--mut:light-dark(#62626a,#a2a2ab);--line:light-dark(#e2e2e6,#2e2e34);--ok:#0f8a46;--warn:#e0a100;--warnbg:light-dark(#fff4d1,#3a3010);--okbg:light-dark(#e3f5ea,#123322);--badbg:light-dark(#fde5e5,#3a1416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Barlow,Inter,sans-serif;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff}
+.top{max-width:1020px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{background:#fff;border-radius:8px;padding:6px 10px;display:flex}
+.logo img{height:26px;display:block}
+.top h1{font-size:20px;flex:1}
+.top h1 small{display:block;font:500 12px Inter,sans-serif;opacity:.85}
+.who{background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:8px 14px;color:#fff;font-weight:600;min-height:44px}
+.bell{position:relative;background:none;border:0;color:#fff;min-width:44px;min-height:44px;font-size:20px}
+.bell b{position:absolute;top:4px;right:2px;background:#fff;color:var(--red);font-size:11px;border-radius:999px;padding:0 5px}
+@media(max-width:560px){.top{gap:8px;padding:8px 12px}.top h1{font-size:18px}.top h1 small{display:none}.logo{padding:4px 6px}.logo img{height:18px}.who{font-size:13px;padding:6px 10px;max-width:42vw;line-height:1.2}}
+nav{background:var(--red2)}
+nav div{max-width:1020px;margin:auto;display:flex;overflow-x:auto;padding:0 8px}
+nav button{flex:none;background:none;border:0;color:#ffd9d9;padding:12px 14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;min-height:44px}
+nav button.on{color:#fff;border-color:#fff}
+nav button b{position:static;display:inline-block;background:#fff;color:var(--red);border-radius:999px;font-size:11px;padding:0 6px;margin-left:4px}
+</style>
+<header>
+ <div class="top">
+  <span class="logo"><img src="data:image/jpeg;base64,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" alt="Salfa Montajes"></span>
+  <h1>Puntos calientes<small>Programa RF31 · CC-146</small></h1>
+  <button class="bell" id="bell" aria-label="Avisos" hidden>🔔<b id="nav-count">0</b></button>
+  <button class="who" id="who" title="Cerrar sesión" hidden></button>
+ </div>
+ <nav><div id="tabs"></div></nav>
+</header>
+
+<style>
+main{max-width:1020px;margin:auto;padding:16px}
+.demo{font-size:13px;color:var(--mut);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.eq{display:flex;flex-direction:column;gap:10px}
+.eq h2{font-size:24px}
+.eq .m{color:var(--mut);font-size:14px}
+.state{font:700 18px Barlow,sans-serif;padding:10px 12px;border-radius:10px;text-align:center}
+.st-ok{background:var(--ok);color:#fff}.st-bad{background:var(--red);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg)}
+.c-ok{background:var(--okbg);color:var(--ok)}.c-warn{background:var(--warnbg);color:light-dark(#7a5600,#ffd466)}.c-bad{background:var(--badbg);color:var(--red)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font:700 34px Barlow,sans-serif;line-height:1}
+.kpi span{font-size:13px;color:var(--mut)}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:600;min-height:44px}
+.btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--ok)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h2.sec{font-size:22px;margin:4px 0 12px}
+label.f{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input[type=number],input[type=text],input[type=password],select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+textarea{min-height:70px}
+.grp{font:700 15px Barlow,sans-serif;color:var(--red);margin:16px 0 6px}
+.item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.item p{margin:0;font-size:15px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);min-width:48px;min-height:44px;font-weight:700}
+.seg button+button{border-left:1px solid var(--line)}
+.seg .s-ok.on{background:var(--ok);color:#fff}.seg .s-x.on{background:var(--red);color:#fff}.seg .s-na.on{background:#8a8a92;color:#fff}
+.sigw .seg button{flex:1;padding:0 8px}.sigw .seg button.on{background:var(--red);color:#fff}.sigw .seg button:disabled{opacity:.45}
+.nc{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px}
+.sig{border:2px dashed var(--line);border-radius:10px;background:#fff;touch-action:none;width:100%;height:130px;display:block}
+.sigimg{background:#fff;border:1px solid var(--line);border-radius:8px;height:60px;max-width:100%;object-fit:contain}
+.stop{background:var(--red);color:#fff;border-radius:14px;padding:22px;text-align:center}
+.stop h2{font-size:34px}
+.list .li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.list .li:first-child{border-top:0}
+.li p{margin:0}.li small{color:var(--mut);display:block;font-size:13px}
+.empty{color:var(--mut);padding:8px 0}
+.tree details{border-top:1px solid var(--line);padding:6px 0}
+.tree summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:36px}
+.tree .file{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0 6px 18px;border-top:1px dashed var(--line);font-size:14px}
+.lnk{background:none;border:0;color:var(--red);font-weight:600;text-decoration:underline;min-height:36px;padding:0 4px}
+dialog{border:0;border-radius:16px;padding:0;width:min(680px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dh{background:var(--red);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.dh button{background:none;border:0;color:#fff;font-size:24px;min-width:44px;min-height:44px}
+.db{padding:16px;max-height:78vh;overflow:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:7px 5px;text-align:left;vertical-align:top}
+.v-ok{color:var(--ok);font-weight:700}.v-x{color:var(--red);font-weight:700}
+.login{max-width:420px;margin:24px auto}
+.creds button{display:flex;justify-content:space-between;width:100%;margin:4px 0;font-size:14px}
+.ck{display:flex;flex-wrap:wrap;gap:6px}
+.ck label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:12px 18px;border-radius:12px;max-width:92vw;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.75);display:none;align-items:center;justify-content:center;z-index:20;font-weight:700;font-size:17px;color:#ae1115}
+.busy.on{display:flex}
+</style>
+<main>
+ <div id="view"></div>
+</main>
+
+<dialog id="dlg"><div class="dh"><h3 id="dlg-t">Registro</h3><button id="dlg-x" aria-label="Cerrar">×</button></div><div class="db" id="dlg-b"></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+/* ======= CONFIGURACIÓN: pega aquí la URL de tu Apps Script (termina en /exec) ======= */
+const CONFIG={API:'https://script.google.com/macros/s/AKfycbwAiYszAjr3TCTBDb_nXXotGBT2F7HeF05NuzLXB8EUqvJEr7R20fhy3IERrD2FL6ZeUw/exec'};
+/* ===================================================================================== */
+const LOGO=document.querySelector('.logo img').src;
+const TIPOS_EQ={COMBUSTIBLE:'Camión combustible',PLUMA:'Camión pluma',RETRO:'Retroexcavadora',MANIP:'Manipulador telescópico'};
+const PRE={
+ base:[['Motor y escape',['Turbo sin fugas ni restos de aceite o combustible','Escape sin fisuras y abrazaderas apretadas','Motor y escape limpios (sin grasa, aceite ni basura)','Ninguna manguera o cable toca turbo o escape']],
+  ['Líneas de combustible y aceite',['Líneas de combustible sin fugas ni goteo','Flexibles sin grietas, hinchazón ni desgaste','Líneas sujetas con abrazaderas y soportes','Sin fugas de aceite, transmisión ni refrigerante','Sin manchas nuevas de fluido en el piso']],
+  ['Sistema eléctrico',['Cables de batería y partida sin daño en aislación','Bornes apretados, sin sulfato y con su tapa','Cables sujetos, sin roce con metal ni líneas','Cables de potencia separados de los de control']]],
+ fin:[['Sistema contra incendio',['Supresión: manómetro en rango y panel sin falla','Extintor con carga, sello y revisión al día','Ropa ignífuga y balaclava en uso']]],
+ COMBUSTIBLE:['Estanque y surtidor',['Estanque, válvulas y tapas sin fugas','Manguera y pistola del surtidor sin fugas ni daño','Cable a tierra en buen estado']],
+ PLUMA:['Pluma hidráulica',['Mangueras y cilindros de pluma sin fugas','Toma de fuerza y bomba hidráulica sin fugas','Mangueras de pluma sin roce ni dobleces']],
+ RETRO:['Hidráulico del brazo',['Mangueras de brazo, pluma y balde sin fugas','Cilindros y estabilizadores sin fugas','Mangueras cerca de motor y escape sin roce']],
+ MANIP:['Hidráulico de pluma y horquilla',['Mangueras de pluma telescópica sin fugas','Cilindros de levante e inclinación sin fugas','Mangueras cerca de motor y escape sin roce']]};
+const PAU={
+ base:[['Motor y escape',['Líneas de lubricación del turbo','Fuelle / flexible de escape del turbo','Uniones del ducto de escape y abrazaderas']],
+  ['Combustible',['Líneas de alta presión (bomba a inyectores)','Línea de retorno de combustible','Baja presión, bomba de transferencia y filtros','Bomba de cebado manual y sus líneas','Estanque, tapa y respiradero']],
+  ['Aceite motor y dirección',['Filtros y enfriador de aceite de motor','Bomba de dirección hidráulica y sus líneas']]],
+ fin:[['Frenos',['Compresor / sistema de frenos y sus líneas','Líneas de freno en el chasis']],
+  ['Sistema eléctrico',['Cable de poder del alternador','Cables del motor de partida','Baterías, cable principal y tierra a chasis','Arneses cerca de turbo, escape o combustible']]],
+ COMBUSTIBLE:['Despacho de combustible',['Toma de fuerza y bomba de despacho','Líneas y válvulas del estanque cisterna','Manguera y pistola de despacho, carrete','Cable a tierra / descarga electrostática']],
+ PLUMA:['Hidráulico de la pluma',['Toma de fuerza y bomba hidráulica','Estanque hidráulico, filtros y respiradero','Líneas a válvula de mando y cilindros','Líneas de estabilizadores']],
+ RETRO:['Hidráulico del brazo',['Bomba y estanque hidráulico','Mangueras de brazo, pluma y balde','Cilindros y estabilizadores','Ruteo de mangueras cerca de motor y escape']],
+ MANIP:['Hidráulico de pluma y horquilla',['Bomba y estanque hidráulico','Mangueras de pluma telescópica','Cilindros de levante, extensión e inclinación','Ruteo de mangueras cerca de motor y escape']]};
+const TIPOS=['Transpiración','Fuga activa','Roce / desgaste','Soporte o abrazadera','Cable / eléctrico','Otro'];
+const grupos=(def,t)=>[...def.base,...(def[t]?[def[t]]:[]),...def.fin];
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hoy=()=>dstr(new Date());
+const ahora=()=>{const d=new Date();return hoy()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fdate=s=>{s=String(s||'');if(!s)return '';const [y,m,d]=s.slice(0,10).split('-');return d+'/'+m+'/'+y+(s.length>10?' '+s.slice(11,16):'')};
+const safeImg=s=>typeof s==='string'&&s.startsWith('data:image/')?s:'';
+const NOM={PREUSO:'Pre uso',PAUTA:'Pauta 500 h'};
+const CARP={PREUSO:'RF31-CCP2-R6 Check list operacional',PAUTA:'RF31-CCP2-R3 Inspección de componentes'};
+
+let S=null,TOKEN=null,view='panel',ctx={};const FIRMAS={};
+async function conFirmas(regs){
+ const faltan=regs.filter(r=>!FIRMAS[r.id]).map(r=>r.id);
+ if(faltan.length){const j=await api('detalle',{ids:faltan},'Cargando…');Object.assign(FIRMAS,j.data||{})}
+ return regs.map(r=>{const f=FIRMAS[r.id]||{};return {...r,sig:f.sig||'',firma:r.firma?{...r.firma,sig:f.sup||''}:null}});
+}
+try{TOKEN=localStorage.getItem('pc_rf31_token')}catch(e){}
+const me=()=>S&&S.me;
+const isSup=()=>['Supervisor','Jefe'].includes(me()?.r);
+const myEqs=()=>S?S.eq:[];
+const eqOf=id=>S.eq.find(e=>e.id===id);
+const nomEq=e=>TIPOS_EQ[e.t]||e.t;
+const proxima=e=>e.ult+500,restan=e=>proxima(e)-e.horo;
+function pautaEstado(e){const r=restan(e);return r<0?['c-bad','Pauta vencida hace '+(-r)+' h']:r<=50?['c-warn','Pauta en '+r+' h']:['c-ok','Pauta en '+r+' h']}
+const preHoy=id=>S.reg.some(r=>r.tipo==='PREUSO'&&r.eq===id&&String(r.f).startsWith(hoy()));
+const halAb=id=>S.hal.filter(h=>h.eq===id&&h.est!=='CERRADO');
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),3800)}
+function cargando(on,t){let el=document.getElementById('busy');if(!el){el=document.createElement('div');el.id='busy';el.className='busy';document.body.appendChild(el)}el.textContent=t||'Guardando…';el.classList.toggle('on',!!on)}
+
+async function api(action,data={},texto){
+ if(CONFIG.API.startsWith('PEGAR')){toast('Falta configurar la URL del Apps Script en el archivo.');throw new Error('sin api')}
+ cargando(true,texto);
+ try{
+  const r=await fetch(CONFIG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:TOKEN,...data})});
+  const j=await r.json();
+  if(j.error==='SESION'){TOKEN=null;try{localStorage.removeItem('pc_rf31_token')}catch(e){}S=null;render();toast(j.msg);throw new Error('sesion')}
+  if(j.error){toast(j.error);throw new Error(j.error)}
+  if(j.token){TOKEN=j.token;try{localStorage.setItem('pc_rf31_token',TOKEN)}catch(e){}}
+  if(j.state)S=j.state;
+  return j;
+ }catch(e){if(e.message==='Failed to fetch')toast('Sin conexión con el servidor. Revisa la señal e intenta de nuevo.');throw e}
+ finally{cargando(false)}
+}
+
+const TABS={Operador:[['panel','Mis equipos'],['preuso','Pre uso'],['mis','Mis registros'],['perfil','Mi firma']],
+ 'Mecánico':[['panel','Mis equipos'],['pauta','Pautas'],['hallazgos','Hallazgos'],['carpetas','Carpetas'],['perfil','Mi firma']],
+ Supervisor:[['panel','Equipos'],['revisar','Revisar y firmar'],['hallazgos','Hallazgos'],['carpetas','Carpetas'],['perfil','Mi firma']],
+ Jefe:[['panel','Panel'],['revisar','Revisar y firmar'],['hallazgos','Hallazgos'],['carpetas','Carpetas'],['usuarios','Usuarios'],['equipos','Equipos'],['perfil','Mi firma']]};
+
+function vistos(){try{return JSON.parse(localStorage.getItem('pc_rf31_vistos')||'[]')}catch(e){return []}}
+function render(){
+ const u=me(),who=document.getElementById('who'),bell=document.getElementById('bell');
+ who.hidden=bell.hidden=!u;
+ if(u){who.textContent=u.n+' · '+u.r+' ⏻';const v=vistos();document.getElementById('nav-count').textContent=S.av.filter(a=>!v.includes(a.id)).length}
+ const porFirmar=S?S.reg.filter(r=>!r.firma).length:0;
+ document.getElementById('tabs').innerHTML=(u?TABS[u.r]||[]:[]).map(([k,t])=>`<button data-tab="${k}" class="${k===view?'on':''}">${t}${k==='revisar'&&porFirmar?'<b>'+porFirmar+'</b>':''}</button>`).join('');
+ const v=document.getElementById('view');
+ if(!u){v.innerHTML=login();return}
+ v.innerHTML=({panel,preuso,mis,pauta,hallazgos,revisar,carpetas,usuarios,equipos,perfil}[view]||panel)();
+ v.querySelectorAll('canvas.sig').forEach(initSig);
+}
+function login(){
+ return `<form class="card login" id="f-login"><h2 class="sec">Ingresar</h2>
+ <label class="f" for="l-u">Usuario</label><input type="text" id="l-u" autocomplete="username" autocapitalize="none" required>
+ <label class="f" for="l-p">Clave</label><input type="password" id="l-p" autocomplete="current-password" required>
+ <p class="demo" id="l-err"></p><button class="btn" type="submit" style="width:100%">Entrar</button>
+ <p class="demo" style="margin-top:12px">¿No tienes usuario? Pídeselo al jefe de maquinaria.</p></form>`;
+}
+function eqCard(e){
+ const det=e.est==='DETENIDO',[pc,pt]=pautaEstado(e),ab=halAb(e.id).length,pct=Math.max(0,Math.min(100,(e.horo-e.ult)/500*100)),sf=S.reg.filter(r=>r.eq===e.id&&!r.firma).length;
+ return `<div class="card eq"><div><h2>${esc(e.id)}</h2><div class="m">${esc(nomEq(e))} · ${esc(e.mod)}</div></div>
+  <div class="state ${det?'st-bad':'st-ok'}">${det?'DETENIDO · NO OPERAR':'OPERATIVO'}</div>
+  ${det&&e.motivo?`<small class="demo" style="margin:0">Motivo: ${esc(e.motivo)}</small>`:''}
+  <div class="chips"><span class="chip ${preHoy(e.id)?'c-ok':'c-warn'}">${preHoy(e.id)?'Pre uso de hoy hecho':'Falta pre uso de hoy'}</span><span class="chip ${pc}">${pt}</span><span class="chip ${ab?'c-bad':'c-ok'}">${ab?ab+' hallazgo(s) abierto(s)':'Sin hallazgos abiertos'}</span>${sf?`<span class="chip c-warn">${sf} por firmar</span>`:''}</div>
+  <div><div class="row" style="justify-content:space-between;font-size:13px;color:var(--mut)"><span>Horómetro ${e.horo} h</span><span>Próxima pauta ${proxima(e)} h</span></div><div class="bar"><i style="width:${pct}%;background:${pct>=100?'var(--red)':pct>=90?'var(--warn)':'var(--ok)'}"></i></div></div>
+  <div class="row">${acciones(e,sf)}</div></div>`;
+}
+function acciones(e,sf){
+ const r=me().r;
+ if(r==='Operador')return `<button class="btn" data-go="preuso" data-eq="${esc(e.id)}">Hacer pre uso</button>`;
+ if(r==='Mecánico')return `<button class="btn" data-go="pauta" data-eq="${esc(e.id)}">Hacer pauta 500 h</button>`;
+ let h='';
+ if(sf)h+=`<button class="btn" data-tab="revisar">Revisar y firmar (${sf})</button>`;
+ if(e.est==='DETENIDO'){const p=halAb(e.id).filter(x=>x.est==='ABIERTO').length;h+=`<button class="btn ok" data-liberar="${esc(e.id)}" ${p?'disabled':''}>Liberar equipo</button>${p?'<small class="demo" style="width:100%">Para liberar, el mecánico debe registrar la corrección de cada hallazgo.</small>':''}`}
+ else h+=`<button class="btn sec" data-detener="${esc(e.id)}">Detener equipo</button>`;
+ if(me().r==='Jefe')h+=`<button class="btn sec" data-go="pauta" data-eq="${esc(e.id)}">Pauta</button>`;
+ return h;
+}
+function panel(){
+ const L=myEqs();
+ if(!L.length)return `<div class="card"><p class="empty">No tienes equipos asignados. Pídele al jefe de maquinaria que te asigne uno.</p></div>`;
+ const det=L.filter(e=>e.est==='DETENIDO').length,pre=L.filter(e=>preHoy(e.id)).length,ab=S.hal.filter(h=>h.est!=='CERRADO').length,sf=S.reg.filter(r=>!r.firma).length,ven=L.filter(e=>restan(e)<=50).length;
+ return `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn sec" data-refresh="1">↻ Actualizar</button></div>
+ <div class="kpis"><div class="kpi"><b style="color:var(--ok)">${L.length-det}</b><span>Operativos</span></div><div class="kpi"><b style="color:var(--red)">${det}</b><span>Detenidos</span></div><div class="kpi"><b>${pre}/${L.length}</b><span>Pre uso de hoy</span></div><div class="kpi"><b>${ven}</b><span>Pautas por vencer</span></div><div class="kpi"><b>${ab}</b><span>Hallazgos abiertos</span></div><div class="kpi"><b>${sf}</b><span>Por firmar</span></div></div>
+ <div class="grid">${L.map(eqCard).join('')}</div>`;
+}
+function checklist(def,t,mode){
+ return grupos(def,t).map(([g,its])=>`<h3 class="grp">${g}</h3>`+its.map(it=>{const k=esc(it);return `<div class="item" data-item="${k}"><p>${k}</p><div class="seg">${mode==='pre'?`<button type="button" class="s-ok" data-v="ok" aria-label="Bien">✓</button><button type="button" class="s-x" data-v="x" aria-label="Mal">✗</button>`:`<button type="button" class="s-ok" data-v="ok">OK</button><button type="button" class="s-x" data-v="x">NC</button>`}<button type="button" class="s-na" data-v="na">N/A</button></div>${mode==='pau'?`<div class="nc" hidden><select data-tipo aria-label="Tipo de hallazgo"><option value="">Tipo de hallazgo…</option>${TIPOS.map(x=>`<option>${x}</option>`).join('')}</select><input type="text" data-obs placeholder="¿Qué encontraste?"></div>`:''}</div>`}).join('')).join('');
+}
+function selEq(go){return `<label class="f" for="sel-eq">Equipo</label><select id="sel-eq" data-reselect="${go}">${myEqs().map(e=>`<option value="${esc(e.id)}" ${e.id===ctx.eq?'selected':''}>${esc(e.id)} · ${esc(nomEq(e))}</option>`).join('')}</select>`}
+const sigBox=(id,label)=>{const u=me();return `<div class="sigw" data-sigw="${id}" data-mode="draw"><label class="f">${label}</label>
+ <div class="seg" style="margin-bottom:8px"><button type="button" class="on" data-sm="draw">Dibujar</button><button type="button" data-sm="saved" ${u.firma?'':'disabled title="Sube tu firma en Mi firma"'}>Mi firma guardada</button><button type="button" data-sm="code">Con código</button></div>
+ <div data-pane="draw"><canvas class="sig" id="${id}"></canvas><div class="row" style="justify-content:space-between"><small class="demo" style="margin:4px 0">Firma con el dedo dentro del recuadro.</small><button type="button" class="lnk" data-clear="${id}">Borrar firma</button></div></div>
+ <div data-pane="saved" hidden>${safeImg(u.firma)?`<img class="sigimg" src="${safeImg(u.firma)}" alt="Tu firma guardada">`:''}<label class="f" for="${id}-pin1">Tu código de firma</label><input type="password" inputmode="numeric" id="${id}-pin1" autocomplete="off" placeholder="Para confirmar que eres tú"></div>
+ <div data-pane="code" hidden><label class="f" for="${id}-pin2">Tu código de firma</label><input type="password" inputmode="numeric" id="${id}-pin2" autocomplete="off"><small class="demo">Se genera un timbre con tu nombre, la fecha y la hora.</small></div></div>`};
+function sello(n){const c=document.createElement('canvas');c.width=360;c.height=110;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,360,110);g.strokeStyle='#ae1115';g.lineWidth=3;g.strokeRect(4,4,352,102);g.fillStyle='#ae1115';g.font='bold 17px Arial';g.fillText('FIRMADO CON CÓDIGO',16,30);g.fillStyle='#111';g.font='bold 20px Arial';g.fillText(n.slice(0,26),16,60);g.font='15px Arial';g.fillText(fdate(ahora())+' · App Puntos calientes',16,88);return c.toDataURL('image/jpeg',.85)}
+const metodos={draw:'Firma manuscrita',saved:'Firma guardada + código',code:'Firma con código'};
+function getSig(id){
+ const w=document.querySelector(`[data-sigw="${id}"]`),u=me(),m=w.dataset.mode;
+ if(m==='draw'){const d=sigData(id);return d?{send:{modo:'draw',img:d},img:d,metodo:metodos.draw}:{err:'Falta tu firma.'}}
+ const pin=w.querySelector(m==='saved'?`#${id}-pin1`:`#${id}-pin2`).value;
+ if(!pin)return {err:'Escribe tu código de firma.'};
+ if(m==='saved')return {send:{modo:'saved',pin},img:u.firma,metodo:metodos.saved};
+ const img=sello(u.n);return {send:{modo:'code',pin,img},img,metodo:metodos.code};
+}
+function preuso(){
+ if(ctx.stop)return stopView();
+ const L=myEqs();if(!L.length)return panel();
+ if(!L.some(e=>e.id===ctx.eq))ctx.eq=L[0].id;const e=eqOf(ctx.eq);
+ return `<form class="card" id="f-pre"><h2 class="sec">Check list pre uso con puntos calientes</h2>${selEq('preuso')}
+ <p class="demo">Motor apagado y frío antes de revisar.</p>
+ <label class="f" for="horo">Horómetro actual</label><input type="number" id="horo" inputmode="numeric" value="${e.horo}" min="${e.horo}" required>
+ ${checklist(PRE,e.t,'pre')}
+ <label class="f" for="obs">Observaciones</label><textarea id="obs" placeholder="Opcional"></textarea>
+ ${sigBox('sig','Firma del operador')}
+ <p class="demo" id="falta"></p><button class="btn" type="submit">Enviar pre uso</button></form>`;
+}
+function stopView(){const s=ctx.stop;return `<div class="stop"><h2>NO OPERAR</h2><p>El ${esc(s.eq)} quedó <b>DETENIDO</b> por ${s.n} punto(s) en mal estado.</p><p>Se avisó por correo al supervisor de turno, al mecánico y al jefe de maquinaria.</p><p>El equipo vuelve a operar solo cuando el supervisor lo libere.</p></div><p></p><button class="btn sec" data-tab="panel">Volver a mis equipos</button>`}
+function pauta(){
+ const L=myEqs();if(!L.length)return panel();
+ if(!L.some(e=>e.id===ctx.eq))ctx.eq=L[0].id;const e=eqOf(ctx.eq),[pc,pt]=pautaEstado(e);
+ return `<form class="card" id="f-pau"><h2 class="sec">Pauta de inspección cero fugas y roce</h2>${selEq('pauta')}
+ <div class="chips" style="margin-top:8px"><span class="chip ${pc}">${pt}</span><span class="chip">Última: ${e.ult} h</span></div>
+ <p class="demo">Equipo lavado, frío y bloqueado. Fugas con cartón o paño, nunca con la mano. Criterios: línea seca, sin roce, no se mueve más de 5 mm, separada 35 mm de otras energías, soportes completos.</p>
+ <label class="f" for="horo">Horómetro</label><input type="number" id="horo" inputmode="numeric" value="${e.horo}" min="${e.horo}" required>
+ <label class="f" for="ot">N° de OT de la pauta</label><input type="text" id="ot" placeholder="Ej: OT-0150" required>
+ ${checklist(PAU,e.t,'pau')}
+ <label class="f" for="obs">Observaciones</label><textarea id="obs" placeholder="Opcional"></textarea>
+ ${sigBox('sig','Firma del mecánico')}
+ <p class="demo" id="falta"></p><button class="btn" type="submit">Guardar pauta</button></form>`;
+}
+function liReg(r,sign){return `<div class="li"><div><p><b>${NOM[r.tipo]} · ${esc(r.eq)}</b> ${r.x?`<span class="chip c-bad">${r.x} en mal estado</span>`:'<span class="chip c-ok">Todo bien</span>'} ${r.firma?'<span class="chip c-ok">Firmado</span>':'<span class="chip c-warn">Sin firma</span>'}</p><small>${fdate(r.f)} · ${esc(r.u)} · horómetro ${r.horo} h${r.firma?' · firmó '+esc(r.firma.n):''}</small></div><div class="row">${sign?`<button class="btn ok" data-revisar="${esc(r.id)}">Revisar y firmar</button>`:`<button class="btn sec" data-ver="${esc(r.id)}">Ver</button>`}<button class="btn sec" data-pdf="${esc(r.id)}">PDF</button></div></div>`}
+function mis(){const l=S.reg.filter(r=>r.u===me().n);return `<div class="card list"><h2 class="sec">Mis registros</h2>${l.length?l.map(r=>liReg(r)).join(''):'<p class="empty">Aún no tienes registros.</p>'}</div>`}
+function hallazgos(){
+ const r=me().r,l=S.hal.slice().sort((a,b)=>(a.est==='CERRADO')-(b.est==='CERRADO'));
+ return `<div class="card list"><h2 class="sec">Hallazgos</h2>${l.length?l.map(h=>{
+  const c=h.est==='ABIERTO'?'c-bad':h.est==='CORREGIDO'?'c-warn':'c-ok';let act='';
+  if(['Mecánico','Jefe'].includes(r)&&h.est==='ABIERTO')act=`<button class="btn" data-corr="${esc(h.id)}">Registrar corrección</button>`;
+  if(isSup()&&h.est==='CORREGIDO')act=`<button class="btn ok" data-cerrar="${esc(h.id)}">Verificar y cerrar</button>`;
+  return `<div class="li"><div><p><b>${esc(h.eq)}</b> · ${esc(h.punto)} <span class="chip ${c}">${esc(h.est)}</span></p><small>${esc(h.org)} · ${esc(h.tipo)}${h.obs?' · '+esc(h.obs):''}${h.corr?' · Corrección: '+esc(h.corr)+' ('+esc(h.ot)+')':''}</small></div>${act}</div>`}).join(''):'<p class="empty">Sin hallazgos.</p>'}</div>`;
+}
+function revisar(){
+ const p=S.reg.filter(r=>!r.firma),f=S.reg.filter(r=>r.firma).slice(0,10);
+ return `<div class="card list"><h2 class="sec">Pendientes de revisión</h2><p class="demo">Abre cada registro, revisa los puntos, agrega una observación si corresponde y firma. Si algo no está bien, puedes detener el equipo desde la misma revisión.</p>${p.length?p.map(r=>liReg(r,true)).join(''):'<p class="empty">Todo revisado y firmado.</p>'}</div>
+ <div class="card list"><h2 class="sec">Últimos firmados</h2>${f.length?f.map(r=>liReg(r)).join(''):'<p class="empty">Sin registros firmados.</p>'}</div>`;
+}
+function detalle(r){
+ const def=r.tipo==='PREUSO'?PRE:PAU,e=eqOf(r.eq)||{t:''};let rows='';
+ if(r.items)grupos(def,e.t).forEach(([g,its])=>{rows+=`<tr><td colspan="2" style="color:var(--red);font-weight:700">${g}</td></tr>`;its.forEach(it=>{const v=r.items[it];rows+=`<tr><td>${esc(it)}</td><td class="${v==='ok'?'v-ok':v==='x'?'v-x':''}">${v==='ok'?(r.tipo==='PREUSO'?'✓ Bien':'OK'):v==='x'?(r.tipo==='PREUSO'?'✗ Mal':'NC'):v==='na'?'N/A':'—'}</td></tr>`})});
+ const hs=S.hal.filter(h=>h.reg===r.id);
+ return `<p><b>Equipo:</b> ${esc(r.eq)} · <b>Fecha:</b> ${fdate(r.f)} · <b>Horómetro:</b> ${r.horo} h${r.ot?' · <b>OT:</b> '+esc(r.ot):''}<br><b>Realizado por:</b> ${esc(r.u)}</p>
+ ${safeImg(r.sig)?`<img class="sigimg" src="${safeImg(r.sig)}" alt="Firma de ${esc(r.u)}"><br><small class="demo">${esc(r.metodo||'')}</small>`:''}
+ ${r.obs?`<p><b>Observaciones:</b> ${esc(r.obs)}</p>`:''}
+ <table class="t"><tr><th>Punto</th><th>Estado</th></tr>${rows}</table>
+ ${hs.length?`<h3 class="grp">Hallazgos generados</h3>${hs.map(h=>`<p style="margin:4px 0">• ${esc(h.punto)}: ${esc(h.tipo)}${h.obs?' – '+esc(h.obs):''} <span class="chip ${h.est==='CERRADO'?'c-ok':h.est==='CORREGIDO'?'c-warn':'c-bad'}">${esc(h.est)}</span></p>`).join('')}`:''}
+ ${r.firma?`<h3 class="grp">Revisión del supervisor</h3><p><b>${esc(r.firma.n)}</b> · ${fdate(r.firma.f)}${r.firma.metodo?' · '+esc(r.firma.metodo):''}${r.firma.obs?'<br>'+esc(r.firma.obs):''}</p>${safeImg(r.firma.sig)?`<img class="sigimg" src="${safeImg(r.firma.sig)}" alt="Firma de ${esc(r.firma.n)}">`:''}`:''}
+ ${typeof r.pdf==='string'&&r.pdf.startsWith('https://')?`<p><a href="${esc(r.pdf)}" target="_blank" rel="noopener">Abrir PDF guardado en Drive</a></p>`:''}`;
+}
+async function verReg(id){let r=S.reg.find(x=>x.id===id);if(!r)return;try{[r]=await conFirmas([r])}catch(e){return}openDlg(`${NOM[r.tipo]} · ${r.eq}`,detalle(r)+`<p></p><button class="btn sec" data-pdf="${esc(r.id)}">Descargar PDF</button>`)}
+async function revisarReg(id){
+ let r=S.reg.find(x=>x.id===id);if(!r)return;try{[r]=await conFirmas([r])}catch(e){return}const e=eqOf(r.eq);
+ openDlg(`Revisar ${NOM[r.tipo]} · ${r.eq}`,detalle(r)+`<form id="f-firma" data-id="${esc(r.id)}"><h3 class="grp">Tu revisión</h3>
+ <label class="f" for="fi-obs">Observación del supervisor</label><textarea id="fi-obs" placeholder="Ej: Conforme / Se revisó en terreno"></textarea>
+ ${sigBox('sig-sup','Firma del supervisor')}
+ ${e&&e.est!=='DETENIDO'?`<div class="ck" style="margin:10px 0"><label><input type="checkbox" id="fi-det"> Detener el equipo después de firmar</label></div>`:''}
+ <p class="demo" id="fi-err"></p><div class="row"><button class="btn ok" type="submit">Firmar revisión</button><button class="btn sec" type="button" data-pdf="${esc(r.id)}">PDF</button></div></form>`);
+ document.querySelectorAll('#dlg canvas.sig').forEach(initSig);
+}
+function carpetas(){
+ const tree={};
+ S.reg.forEach(r=>{const a=CARP[r.tipo],m=String(r.f).slice(0,7);((tree[a]??={})[m]??={})[r.eq]??=[];tree[a][m][r.eq].push(r)});
+ const hc=S.hal.filter(h=>h.est==='CERRADO');
+ const drive=typeof S.drive==='string'&&S.drive.startsWith('https://')?S.drive:'';
+ return `<div class="card tree"><h2 class="sec">Carpetas del RF31</h2><p class="demo">Cada registro se guarda solo como PDF en Google Drive con esta misma estructura. Puedes bajarlo aquí o abrirlo en Drive.</p>
+ ${drive?`<p><a class="btn sec" href="${esc(drive)}" target="_blank" rel="noopener">Abrir carpeta en Google Drive</a></p>`:''}
+ ${Object.entries(tree).map(([a,ms])=>`<details open><summary>📁 ${a}</summary>${Object.entries(ms).sort().reverse().map(([m,eqs])=>`<details open style="margin-left:14px"><summary>📁 ${m}</summary>${Object.entries(eqs).map(([eq,rs])=>`<details open style="margin-left:14px"><summary>📁 ${esc(eq)} <button class="lnk" data-pdfmes="${esc(a)}|${m}|${esc(eq)}">PDF del mes</button></summary>${rs.map(r=>`<div class="file"><span>📄 ${NOM[r.tipo]} ${fdate(r.f)} ${r.firma?'':'<span class="chip c-warn">sin firma</span>'}</span><span><button class="lnk" data-ver="${esc(r.id)}">Ver</button><button class="lnk" data-pdf="${esc(r.id)}">PDF</button></span></div>`).join('')}</details>`).join('')}</details>`).join('')}</details>`).join('')||'<p class="empty">Aún no hay registros.</p>'}
+ <details open><summary>📁 RF31-CCP2-R3 Registro de hallazgos</summary>${hc.length?hc.map(h=>`<div class="file"><span>📄 ${esc(h.eq)} · ${esc(h.punto)} · ${esc(h.ot)}</span></div>`).join(''):'<p class="empty">Sin hallazgos cerrados.</p>'}</details></div>`;
+}
+function usuarios(){
+ const l=S.users.filter(x=>x.activo!==false);
+ return `<div class="card"><h2 class="sec">Usuarios</h2><p class="demo">Operadores y mecánicos ven solo sus equipos asignados. Supervisores y jefe ven todo. Los avisos llegan al correo de cada uno.</p>
+ <table class="t stack"><thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Equipos</th><th>Correo</th><th>Firma</th><th></th></tr></thead><tbody>${l.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.u)}</td><td>${esc(x.r)}</td><td>${['Supervisor','Jefe'].includes(x.r)?'Todos':(x.eqs||[]).length?x.eqs.map(esc).join(', '):'<span class="v-x">Sin equipo</span>'}</td><td>${esc(x.correo||'—')}</td><td>${x.firma?'<span class="v-ok">Guardada</span>':'—'}</td><td><div class="row"><button class="lnk" data-edituser="${esc(x.id)}">Editar</button>${x.id!==me().id?`<button class="lnk" data-deluser="${esc(x.id)}">Quitar</button>`:''}</div></td></tr>`).join('')}</tbody></table>
+ <p></p><button class="btn" data-edituser="new">Agregar usuario</button></div>`;
+}
+function userForm(id){
+ const x=id==='new'?{n:'',u:'',r:'Operador',eqs:[],correo:''}:S.users.find(u=>u.id===id);
+ openDlg(id==='new'?'Agregar usuario':'Editar usuario',`<form id="f-user" data-id="${esc(id)}">
+ <label class="f" for="us-n">Nombre</label><input type="text" id="us-n" value="${esc(x.n)}" required>
+ <label class="f" for="us-u">Usuario</label><input type="text" id="us-u" value="${esc(x.u)}" required autocomplete="off" autocapitalize="none">
+ <label class="f" for="us-p">Clave ${id==='new'?'':'(déjala vacía para no cambiarla)'}</label><input type="text" id="us-p" ${id==='new'?'required':''} autocomplete="off">
+ <label class="f" for="us-pin">Código de firma ${id==='new'?'(si lo dejas vacío queda 1111)':'(vacío = no cambiar)'}</label><input type="text" inputmode="numeric" id="us-pin" pattern="[0-9]{4,6}" autocomplete="off">
+ <label class="f" for="us-c">Correo para avisos</label><input type="text" id="us-c" inputmode="email" value="${esc(x.correo||'')}">
+ <label class="f" for="us-r">Rol</label><select id="us-r">${['Operador','Mecánico','Supervisor','Jefe'].map(r=>`<option ${r===x.r?'selected':''}>${r}</option>`).join('')}</select>
+ <label class="f">Equipos asignados (operador y mecánico)</label><div class="ck">${S.eq.map(e=>`<label><input type="checkbox" value="${esc(e.id)}" ${(x.eqs||[]).includes(e.id)?'checked':''}> ${esc(e.id)}</label>`).join('')}</div>
+ ${id!=='new'?`<label class="f" for="us-file">Firma (imagen)</label><input type="file" id="us-file" accept="image/png,image/*" data-upsig="${esc(id)}">`:''}
+ <p class="demo" id="us-err"></p><button class="btn" type="submit">Guardar</button></form>`);
+}
+function equipos(){
+ return `<div class="card"><h2 class="sec">Equipos</h2><table class="t stack"><thead><tr><th>Patente</th><th>Tipo</th><th>Modelo</th><th>Horómetro</th><th>Última pauta</th><th></th></tr></thead><tbody>${S.eq.map(e=>`<tr><td><b>${esc(e.id)}</b></td><td>${esc(nomEq(e))}</td><td>${esc(e.mod)}</td><td>${e.horo} h</td><td>${e.ult} h</td><td><div class="row"><button class="lnk" data-editeq="${esc(e.id)}">Editar</button><button class="lnk" data-deleq="${esc(e.id)}">Quitar</button></div></td></tr>`).join('')}</tbody></table>
+ <p></p><button class="btn" data-editeq="new">Agregar equipo</button></div>`;
+}
+function eqForm(id){
+ const e=id==='new'?{id:'',t:'COMBUSTIBLE',mod:'',horo:0,ult:0}:eqOf(id);
+ openDlg(id==='new'?'Agregar equipo':'Editar equipo',`<form id="f-eq" data-id="${esc(id)}">
+ <label class="f" for="eq-id">Patente o N° interno</label><input type="text" id="eq-id" value="${esc(e.id)}" required ${id!=='new'?'readonly':''}>
+ <label class="f" for="eq-t">Tipo (define los puntos del pre uso y de la pauta)</label><select id="eq-t">${Object.entries(TIPOS_EQ).map(([k,v])=>`<option value="${k}" ${k===e.t?'selected':''}>${v}</option>`).join('')}</select>
+ <label class="f" for="eq-m">Marca / modelo</label><input type="text" id="eq-m" value="${esc(e.mod)}" required>
+ <label class="f" for="eq-h">Horómetro actual</label><input type="number" id="eq-h" value="${e.horo}" required>
+ <label class="f" for="eq-u">Horómetro de la última pauta</label><input type="number" id="eq-u" value="${e.ult}" required>
+ <p class="demo" id="eq-err"></p><button class="btn" type="submit">Guardar</button></form>`);
+}
+function perfil(){
+ const u=me(),img=safeImg(u.firma);
+ return `<div class="card"><h2 class="sec">Mi firma</h2><p class="demo">Sube una foto o imagen PNG de tu firma (fondo blanco o transparente). Después puedes firmar con ella confirmando tu código.</p>
+ ${img?`<img class="sigimg" src="${img}" alt="Tu firma" style="height:80px">`:'<p class="empty">Aún no tienes firma guardada.</p>'}
+ <label class="f" for="pf-file">Subir firma</label><input type="file" id="pf-file" accept="image/png,image/*" data-upsig="me">
+ ${img?`<p></p><button class="btn sec" data-delsig="1">Quitar firma guardada</button>`:''}</div>
+ <form class="card" id="f-pin"><h2 class="sec">Código de firma y clave</h2>
+ <label class="f" for="pf-pin">Nuevo código de firma (4 a 6 números)</label><input type="password" inputmode="numeric" id="pf-pin" pattern="[0-9]{4,6}" autocomplete="new-password">
+ <label class="f" for="pf-pw">Nueva clave de ingreso</label><input type="password" id="pf-pw" autocomplete="new-password">
+ <p class="demo" id="pf-err"></p><button class="btn" type="submit">Guardar</button></form>`;
+}
+function leerImg(file,done){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,400/im.width,150/im.height),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);done(c.toDataURL('image/jpeg',.85))};im.onerror=()=>toast('No se pudo leer la imagen');im.src=fr.result};fr.readAsDataURL(file)}
+function openDlg(t,h){document.getElementById('dlg-t').textContent=t;document.getElementById('dlg-b').innerHTML=h;const d=document.getElementById('dlg');if(!d.open)d.showModal()}
+function verAvisos(){
+ const v=vistos();S.av.forEach(a=>{if(!v.includes(a.id))v.push(a.id)});try{localStorage.setItem('pc_rf31_vistos',JSON.stringify(v.slice(-300)))}catch(e){}
+ openDlg('Avisos',S.av.length?S.av.map(a=>`<div style="border-top:1px solid var(--line);padding:10px 0"><p style="margin:0"><b>${esc(a.asunto)}</b></p><small style="color:var(--mut)">${fdate(a.f)} · Para: ${esc(a.para)}</small></div>`).join(''):'<p class="empty">Sin avisos.</p>');render();
+}
+function initSig(c){
+ const r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;
+ const g=c.getContext('2d');g.scale(dpr,dpr);g.lineWidth=2.4;g.lineCap='round';g.strokeStyle='#111';c.dataset.vacia='1';
+ let on=false;const pt=ev=>{const b=c.getBoundingClientRect();return [ev.clientX-b.left,ev.clientY-b.top]};
+ c.onpointerdown=ev=>{on=true;c.setPointerCapture(ev.pointerId);const [x,y]=pt(ev);g.beginPath();g.moveTo(x,y)};
+ c.onpointermove=ev=>{if(!on)return;const [x,y]=pt(ev);g.lineTo(x,y);g.stroke();c.dataset.vacia=''};
+ c.onpointerup=c.onpointercancel=()=>{on=false};
+}
+const sigData=id=>{const c=document.getElementById(id);if(!c||c.dataset.vacia)return null;const o=document.createElement('canvas');o.width=300;o.height=Math.round(300*c.height/c.width);const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,o.width,o.height);g.drawImage(c,0,0,o.width,o.height);return o.toDataURL('image/jpeg',.7)};
+
+/* PDF */
+const T=s=>String(s??'').replace(/[✓✗•⇄⏻]/g,'');
+function pdfPage(doc,r){
+ const e=eqOf(r.eq)||{t:'',mod:''},def=r.tipo==='PREUSO'?PRE:PAU,W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+ let y=14;
+ try{doc.addImage(LOGO,'JPEG',14,y,44,10)}catch(err){}
+ doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.setTextColor(174,17,21);
+ doc.text(r.tipo==='PREUSO'?'CHECK LIST PRE USO - PUNTOS CALIENTES':'PAUTA INSPECCION CERO FUGAS Y ROCE (500 h)',W-14,y+4,{align:'right'});
+ doc.setFontSize(9);doc.setTextColor(90);doc.setFont('helvetica','normal');doc.text('RF31-CCP2 · Contrato CC-146 · Registro '+r.id,W-14,y+9.5,{align:'right'});
+ y+=16;doc.setDrawColor(174,17,21);doc.setLineWidth(.6);doc.line(14,y,W-14,y);y+=6;
+ doc.setTextColor(20);doc.setFontSize(10);
+ const info=[['Equipo',r.eq+' · '+(TIPOS_EQ[e.t]||'')],['Marca / modelo',e.mod||''],['Fecha',fdate(r.f)],['Horómetro',r.horo+' h'],['Realizado por',r.u]];if(r.ot)info.push(['N° OT',r.ot]);
+ info.forEach(([k,v],i)=>{const x=i%2?W/2+2:14,yy=y+Math.floor(i/2)*6;doc.setFont('helvetica','bold');doc.text(k+':',x,yy);doc.setFont('helvetica','normal');doc.text(T(v),x+28,yy)});
+ y+=Math.ceil(info.length/2)*6+1;
+ doc.setFont('helvetica','italic');doc.setFontSize(8.5);doc.setTextColor(90);
+ const nota=r.tipo==='PREUSO'?'Revisión antes de iniciar la jornada, motor apagado y frío. BIEN / MAL / N/A. Con un punto MAL el equipo no opera hasta que el supervisor lo libere.':'Equipo lavado, frío y bloqueado. Criterios GCM-CHPC-001: línea seca, sin roce, no se mueve más de 5 mm, separación de 35 mm entre energías, soportes completos. OK / NC / N/A.';
+ const nl2=doc.splitTextToSize(nota,W-28);doc.text(nl2,14,y+2);y+=nl2.length*4+4;doc.setTextColor(20);
+ const hdr=()=>{doc.setFillColor(216,216,216);doc.rect(14,y-4.5,W-28,6.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text('N°   PUNTO REVISADO',16,y);doc.text('ESTADO',W-16,y,{align:'right'});y+=6};
+ hdr();
+ const nl=(need,h=true)=>{if(y+need>H-14){doc.addPage();y=18;if(h)hdr()}};
+ let n=0;
+ if(r.items)grupos(def,e.t).forEach(([g,its])=>{nl(12);doc.setFont('helvetica','bold');doc.setTextColor(174,17,21);doc.setFontSize(9.5);doc.text(g.toUpperCase(),17,y);y+=4.6;doc.setTextColor(20);
+  its.forEach(it=>{const v=r.items[it];n++;nl(6);doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(n+'.',17,y);doc.text(it,24,y);doc.setFont('helvetica','bold');
+   const t=v==='ok'?(r.tipo==='PREUSO'?'BIEN':'OK'):v==='x'?(r.tipo==='PREUSO'?'MAL':'NC'):v==='na'?'N/A':'-';
+   if(v==='ok')doc.setTextColor(15,138,70);else if(v==='x')doc.setTextColor(174,17,21);else doc.setTextColor(110);
+   doc.text(t,W-16,y,{align:'right'});doc.setTextColor(20);doc.setDrawColor(225);doc.setLineWidth(.2);doc.line(16,y+1.6,W-16,y+1.6);y+=5})});
+ const hs=r._hal||S.hal.filter(h=>h.reg===r.id);
+ if(hs.length){nl(14,false);y+=2;doc.setFont('helvetica','bold');doc.setTextColor(174,17,21);doc.text('HALLAZGOS',16,y);y+=5;doc.setTextColor(20);doc.setFont('helvetica','normal');
+  hs.forEach(h=>{const lines=doc.splitTextToSize(`- ${h.punto}: ${h.tipo}${h.obs?' - '+h.obs:''}. Estado: ${h.est||'ABIERTO'}${h.corr?'. Corrección: '+h.corr+' ('+h.ot+')':''}`,W-34);nl(lines.length*5,false);doc.text(lines,18,y);y+=lines.length*5})}
+ if(r.obs){const lines=doc.splitTextToSize('Observaciones: '+T(r.obs),W-32);nl(lines.length*5+4,false);y+=2;doc.text(lines,16,y);y+=lines.length*5}
+ nl(40,false);y+=4;
+ const box=(x,titulo,nombre,fecha,img,obs,met)=>{doc.setDrawColor(150);doc.setLineWidth(.3);doc.rect(x,y,(W-34)/2,34);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(titulo,x+3,y+5);
+  if(img){try{doc.addImage(img,'JPEG',x+3,y+7,45,15)}catch(err){}}
+  doc.setFont('helvetica','normal');doc.text(T(nombre||'Pendiente'),x+3,y+27);doc.text(fecha?fdate(fecha)+(met?' · '+met:''):'',x+3,y+31.5);
+  if(obs){doc.setFontSize(8);doc.text(doc.splitTextToSize(T(obs),(W-34)/2-52),x+52,y+11)}};
+ box(14,r.tipo==='PREUSO'?'FIRMA OPERADOR':'FIRMA MECANICO',r.u,r.f,safeImg(r.sig),null,r.metodo||'');
+ box(14+(W-34)/2+6,'REVISION SUPERVISOR',r.firma?.n,r.firma?.f,safeImg(r.firma?.sig),r.firma?.obs,r.firma?.metodo||'');
+ doc.setFontSize(7.5);doc.setTextColor(120);doc.text('Generado con la app Puntos calientes RF31 · Salfa Montajes · '+ahora(),14,H-8);
+}
+function pdfDoc(regs){const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'});regs.forEach((r,i)=>{if(i)doc.addPage();pdfPage(doc,r)});return doc}
+const fname=r=>`${String(r.f).slice(0,10)} ${r.eq} ${r.tipo==='PREUSO'?'PRE USO':'PAUTA 500H'} ${r.id}.pdf`;
+const pdfB64=r=>{try{return window.jspdf?pdfDoc([r]).output('datauristring').split(',')[1]:''}catch(e){return ''}};
+async function bajar(regs,nombre){
+ if(!window.jspdf){toast('No se pudo cargar el generador de PDF. Revisa la conexión.');return}
+ try{regs=await conFirmas(regs)}catch(e){return}
+ const blob=pdfDoc(regs).output('blob'),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+function leer(form){
+ const items={},x=[];let falta=0;
+ form.querySelectorAll('.item').forEach(it=>{const v=it.dataset.val;if(!v){falta++;return}items[it.dataset.item]=v;if(v==='x')x.push({punto:it.dataset.item,tipo:it.querySelector('[data-tipo]')?.value||'Condición subestándar',obs:it.querySelector('[data-obs]')?.value||''})});
+ return {items,falta,x};
+}
+const err=(f,sel,t)=>{const p=f.querySelector(sel);if(p){p.textContent=t;p.style.color='var(--red)'}};
+const cerrarDlg=()=>{const d=document.getElementById('dlg');if(d.open)d.close()};
+const act=(a,d,txt,ok)=>api(a,d,txt).then(j=>{cerrarDlg();if(ok)toast(ok);render();return j}).catch(()=>{});
+
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='who'){TOKEN=null;S=null;try{localStorage.removeItem('pc_rf31_token')}catch(e){}view='panel';ctx={};render();return}
+ if(b.id==='bell'){verAvisos();return}
+ if(b.id==='dlg-x'){cerrarDlg();return}
+ if(d.refresh){act('state',{},'Actualizando…','Actualizado');return}
+ if(d.tab){cerrarDlg();view=d.tab;ctx={};render();scrollTo(0,0);return}
+ if(d.go){view=d.go;ctx={eq:d.eq};render();scrollTo(0,0);return}
+ if(d.v){const it=b.closest('.item');it.dataset.val=d.v;it.querySelectorAll('.seg button').forEach(z=>z.classList.toggle('on',z===b));const nc=it.querySelector('.nc');if(nc)nc.hidden=d.v!=='x';return}
+ if(d.sm){const w=b.closest('[data-sigw]');w.dataset.mode=d.sm;w.querySelectorAll('[data-sm]').forEach(z=>z.classList.toggle('on',z===b));w.querySelectorAll('[data-pane]').forEach(pn=>pn.hidden=pn.dataset.pane!==d.sm);if(d.sm==='draw')initSig(w.querySelector('canvas'));return}
+ if(d.clear){const c=document.getElementById(d.clear);c.getContext('2d').clearRect(0,0,c.width,c.height);c.dataset.vacia='1';return}
+ if(d.delsig){act('perfil',{firma:''},'Guardando…','Firma quitada');return}
+ if(d.ver){verReg(d.ver);return}
+ if(d.revisar){revisarReg(d.revisar);return}
+ if(d.pdf){const r=S.reg.find(x=>x.id===d.pdf);bajar([r],fname(r));return}
+ if(d.pdfmes){const [a,m,eq]=d.pdfmes.split('|');const tipo=Object.keys(CARP).find(k=>CARP[k]===a);const rs=S.reg.filter(r=>r.tipo===tipo&&r.eq===eq&&String(r.f).startsWith(m)).reverse();bajar(rs,`${m} ${eq} ${tipo==='PREUSO'?'PRE USO':'PAUTAS 500H'}.pdf`);return}
+ if(d.corr){const h=S.hal.find(x=>x.id===d.corr);openDlg('Corrección · '+h.eq,`<p>${esc(h.punto)} (${esc(h.tipo)})</p><form id="f-corr" data-id="${esc(h.id)}"><label class="f" for="c-txt">¿Qué se hizo?</label><textarea id="c-txt" required></textarea><label class="f" for="c-ot">N° de OT</label><input type="text" id="c-ot" required placeholder="Ej: OT-0151"><p></p><button class="btn" type="submit">Guardar corrección</button></form>`);return}
+ if(d.cerrar){act('cerrar',{id:d.cerrar},'Guardando…','Hallazgo cerrado');return}
+ if(d.liberar){act('liberar',{eq:d.liberar},'Liberando…',d.liberar+' liberado');return}
+ if(d.detener){openDlg('Detener '+d.detener,`<form id="f-det" data-id="${esc(d.detener)}"><label class="f" for="dt-m">Motivo</label><textarea id="dt-m" required placeholder="Ej: Fuga en línea de retorno detectada en terreno"></textarea><p></p><button class="btn" type="submit">Detener equipo</button></form>`);return}
+ if(d.edituser){userForm(d.edituser);return}
+ if(d.deluser){const x=S.users.find(u=>u.id===d.deluser);openDlg('Quitar usuario',`<p>¿Quitar a <b>${esc(x.n)}</b>? Ya no podrá entrar. Sus registros se mantienen.</p><button class="btn" data-delok="${esc(x.id)}">Sí, quitar</button>`);return}
+ if(d.delok){act('borrarUsuario',{id:d.delok},'Guardando…','Usuario quitado');return}
+ if(d.editeq){eqForm(d.editeq);return}
+ if(d.deleq){openDlg('Quitar equipo',`<p>¿Quitar el equipo <b>${esc(d.deleq)}</b>? Sus registros se mantienen en las carpetas.</p><button class="btn" data-deleqok="${esc(d.deleq)}">Sí, quitar</button>`);return}
+ if(d.deleqok){act('borrarEquipo',{id:d.deleqok},'Guardando…','Equipo quitado');return}
+});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.reselect){ctx={eq:t.value};render()}
+ if(t.dataset.upsig&&t.files[0]){const who=t.dataset.upsig;leerImg(t.files[0],img=>{if(who==='me')act('perfil',{firma:img},'Subiendo firma…','Firma guardada');else{const x=S.users.find(u=>u.id===who);act('guardarUsuario',{user:{id:x.id,u:x.u,n:x.n,r:x.r,correo:x.correo,eqs:x.eqs,firma:img}},'Subiendo firma…','Firma guardada')}})}});
+document.addEventListener('submit',ev=>{
+ ev.preventDefault();const f=ev.target;
+ if(f.id==='f-login'){api('login',{u:f.querySelector('#l-u').value,p:f.querySelector('#l-p').value},'Entrando…').then(()=>{view='panel';ctx={};render()}).catch(e=>err(f,'#l-err',e.message));return}
+ if(f.id==='f-pin'){const pin=f.querySelector('#pf-pin').value,pw=f.querySelector('#pf-pw').value;if(!pin&&!pw){err(f,'#pf-err','No hay cambios.');return}if(pin&&!/^[0-9]{4,6}$/.test(pin)){err(f,'#pf-err','El código debe tener de 4 a 6 números.');return}act('perfil',{pin,clave:pw},'Guardando…','Datos guardados');return}
+ if(f.id==='f-corr'){act('corregir',{id:f.dataset.id,corr:f.querySelector('#c-txt').value,ot:f.querySelector('#c-ot').value},'Guardando…','Corrección registrada. El supervisor debe verificarla.');return}
+ if(f.id==='f-det'){act('detener',{eq:f.dataset.id,motivo:f.querySelector('#dt-m').value},'Guardando…',f.dataset.id+' detenido');return}
+ if(f.id==='f-user'){const id=f.dataset.id,pin=f.querySelector('#us-pin').value;if(pin&&!/^[0-9]{4,6}$/.test(pin)){err(f,'#us-err','El código debe tener de 4 a 6 números.');return}
+  act('guardarUsuario',{user:{id:id==='new'?'':id,n:f.querySelector('#us-n').value.trim(),u:f.querySelector('#us-u').value.trim(),clave:f.querySelector('#us-p').value,pin,correo:f.querySelector('#us-c').value.trim(),r:f.querySelector('#us-r').value,eqs:[...f.querySelectorAll('.ck input:checked')].map(i=>i.value)}},'Guardando…','Usuario guardado');return}
+ if(f.id==='f-eq'){const id=f.dataset.id;act('guardarEquipo',{nuevo:id==='new',eq:{id:id==='new'?f.querySelector('#eq-id').value:id,t:f.querySelector('#eq-t').value,mod:f.querySelector('#eq-m').value.trim(),horo:+f.querySelector('#eq-h').value||0,ult:+f.querySelector('#eq-u').value||0}},'Guardando…','Equipo guardado');return}
+ if(f.id==='f-firma'){const r=S.reg.find(x=>x.id===f.dataset.id),g=getSig('sig-sup');if(g.err){err(f,'#fi-err',g.err);return}
+  const obs=f.querySelector('#fi-obs').value,firmado={...r,sig:(FIRMAS[r.id]||{}).sig||'',firma:{n:me().n,f:ahora(),obs,sig:g.img,metodo:g.metodo}};
+  FIRMAS[r.id]={sig:firmado.sig,sup:g.img};
+  act('firmar',{id:r.id,obs,sig:g.send,detener:!!f.querySelector('#fi-det')?.checked,pdf:pdfB64(firmado),pdfName:fname(r)},'Firmando y guardando PDF…','Revisión firmada');return}
+ if(f.id!=='f-pre'&&f.id!=='f-pau')return;
+ const {items,falta,x}=leer(f);
+ if(falta){err(f,'#falta','Faltan '+falta+' puntos por marcar.');return}
+ if(f.id==='f-pau'&&x.some(i=>i.tipo==='Condición subestándar'||!i.tipo)){err(f,'#falta','Indica el tipo de hallazgo en cada NC.');return}
+ const g=getSig('sig');if(g.err){err(f,'#falta',g.err);return}
+ const e=eqOf(ctx.eq),pre=f.id==='f-pre',horo=Math.max(e.horo,+f.querySelector('#horo').value||e.horo);
+ const reg={id:'R'+Date.now().toString(36).toUpperCase(),tipo:pre?'PREUSO':'PAUTA',eq:e.id,f:ahora(),u:me().n,horo,x:x.length,items,obs:f.querySelector('#obs')?.value||'',ot:f.querySelector('#ot')?.value||'',sig:g.img,metodo:g.metodo,_hal:x.map(i=>({...i,est:'ABIERTO'}))};
+ FIRMAS[reg.id]={sig:g.img,sup:''};
+ api('registro',{reg:{id:reg.id,tipo:reg.tipo,eq:reg.eq,f:reg.f,horo,items,obs:reg.obs,ot:reg.ot},hal:x,sig:g.send,pdf:pdfB64(reg),pdfName:fname(reg)},'Enviando y guardando PDF…').then(j=>{
+  if(j.msg==='DETENIDO'&&pre){ctx={eq:e.id,stop:{eq:e.id,n:x.length}};render();scrollTo(0,0);return}
+  toast(pre?'Pre uso enviado al supervisor':'Pauta guardada. Próxima a las '+(horo+500)+' h');view='panel';ctx={};render();scrollTo(0,0);
+ }).catch(()=>{});
+});
+render();
+if(TOKEN)api('state',{},'Cargando…').then(render).catch(()=>{});
+}
+</script>
+</body>
+</html>
